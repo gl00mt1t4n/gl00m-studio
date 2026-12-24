@@ -6,7 +6,7 @@
 
 # gl00m studio
 
-*A video studio in code, directed by agents.*
+*A video studio in code, directed by coding agents.*
 
 <p>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-111111?style=flat-square" alt="MIT License" /></a>
@@ -18,11 +18,17 @@
   <a href="#quickstart">Quickstart</a> &nbsp;·&nbsp;
   <a href="#pipeline">Pipeline</a> &nbsp;·&nbsp;
   <a href="#arsenal">Arsenal</a> &nbsp;·&nbsp;
-  <a href="PRIMITIVES.md">Primitives</a> &nbsp;·&nbsp;
-  <a href="docs/ARSENAL.md">Index</a>
+  <a href="#render-speeds">Render Speeds</a> &nbsp;·&nbsp;
+  <a href="PRIMITIVES.md">Primitives</a>
 </p>
 
 </div>
+
+---
+
+`gl00m-studio` is a deterministic 60fps [Remotion](https://remotion.dev) video studio built for coding agents. Instead of keyframing by hand in After Effects or rolling dice on generative video models, you direct and your agent builds any video—launch drops, technical explainers, product demos, voiceover essays, or standalone visual components—from real React components, shaders, 3D scenes, and screen recordings, locked to your own private visual identity.
+
+> **If you're a coding agent, read [AGENTS.md](AGENTS.md) first.**
 
 ---
 
@@ -49,30 +55,9 @@
 
 ---
 
-## What You're Getting Into
-
-| | |
-|---|---|
-| **Your look, not a template** | First run builds your private `IDENTITY.md` from your own references ([template](IDENTITY.example.md), gitignored). Promote your own tuned components as you ship. |
-| **Any video, built from code** | Launch drops, technical explainers, product demos, vertical shorts, voiceover essays, silent loops, or standalone shaders — React, 940 `remocn` components, 30 GPU shaders, Three.js, and `<OffthreadVideo>` footage. |
-| **Flexible audio** | Music beat-mapping (`crate.py` / `beats.py`), Whisper word-level speech sync (`lyrics.py`), or silent — skip audio whenever you don't need it. |
-| **Checked from pixels** | Every preview runs through `scripts/time-overview.ts` and a fresh code-blind critic that inspects only the rendered frames before final 1080p60 render. |
-
-### Local Render Speeds
-
-Runs 100% locally — no discrete GPU, cloud render farm, or per-generation video API required.
-
-| Step | Measured Baseline |
-|---|---|
-| **4-Still Styleboard** | `~10s` |
-| **Pixel Motion QA (`time-overview.ts`)** | `~5s` |
-| **1080p60 Master** *(17.5s · 1,050 frames · custom WebGL)* | `2m 25s` |
-
-<sub>Measured on a laptop with integrated graphics (Intel Core Ultra 9 285H, <code>--gl=angle --concurrency=4</code>). Actual times scale with CPU cores and scene complexity — pure 2D React scenes render faster than heavy WebGL/3D.</sub>
-
----
-
 ## Quickstart
+
+Clone the studio, install dependencies, and open your coding agent inside the folder:
 
 ```bash
 git clone https://github.com/gl00mt1t4n/gl00m-studio.git
@@ -82,12 +67,9 @@ pnpm doctor  # checks node, pnpm, ffmpeg, uv, yt-dlp and prints install hints
 pnpm check   # typecheck + unit tests + smoke renders
 ```
 
-Open Claude Code, Codex, Cursor, OpenCode, or OMP inside `gl00m-studio/` and tell it what you want to make. It reads `AGENTS.md`, `CLAUDE.md`, and `skills/gl00m-studio/SKILL.md` automatically, handles any missing tools via `pnpm doctor`, and walks you through Stage 0 to set up your own `IDENTITY.md`.
+Open Claude Code, Codex, Cursor, OpenCode, or OMP inside `gl00m-studio/` and tell it what you want to make. It reads `AGENTS.md` and `skills/gl00m-studio/SKILL.md` automatically, helps install anything missing from `pnpm doctor`, and runs a quick first-time **Stage 0** setup to create your own private, gitignored `IDENTITY.md`.
 
-To install the skill globally across projects:
-```bash
-npx skills add gl00mt1t4n/gl00m-studio
-```
+*(Optional: if you also want to trigger the skill from other project folders after cloning, run `npx skills add gl00mt1t4n/gl00m-studio`.)*
 
 ---
 
@@ -104,11 +86,15 @@ flowchart LR
   S4 --> S5["5 · Pixel QA & Render\nCode-blind critic -> 1080p60"]
 ```
 
+- **Private visual identity (`IDENTITY.md`):** Seeded from [IDENTITY.example.md](IDENTITY.example.md) and gitignored by default. Your aesthetic and promoted house primitives stay yours—no shared template look.
+- **Flexible audio:** Percussive beat-mapping (`crate.py` / `beats.py`), Whisper word-level speech sync (`lyrics.py`) for voiceovers or vocals, or skip Stage 2 entirely for silent demos and standalone visual components.
+- **Pixel-measured QA (`scripts/time-overview.ts`):** Every preview is decoded into contact sheets, a 2-scale motion curve, and settle frames, then reviewed by a fresh code-blind critic that sees only the rendered pixels before you polish and render 1080p60.
+
 ---
 
 ## Arsenal
 
-The public repo ships only the style-neutral cinematography core and the open rendering/component ecosystem. Your own style primitives live locally as you promote them.
+The public repo ships the style-neutral cinematography core plus the open rendering/component ecosystem. Your own style primitives live locally as you promote them.
 
 | Layer | Location | Role |
 |---|---|---|
@@ -124,6 +110,20 @@ The public repo ships only the style-neutral cinematography core and the open re
 | **Reference Production** | `src/videos/StudioDropOneLight.tsx` | Complete 1080p60 WebGL + canvas composition |
 
 Full prop tables in [PRIMITIVES.md](PRIMITIVES.md) and full ecosystem index in [docs/ARSENAL.md](docs/ARSENAL.md).
+
+---
+
+## Render Speeds
+
+Everything renders locally—no discrete GPU, cloud render farm, or per-generation video API required.
+
+| Step | Measured Baseline |
+|---|---|
+| **4-Still Styleboard** | `~10s` |
+| **Pixel Motion QA (`time-overview.ts`)** | `~5s` |
+| **1080p60 Master** *(17.5s · 1,050 frames · custom WebGL)* | `2m 25s` |
+
+<sub>Measured on a laptop with integrated graphics (Intel Core Ultra 9 285H, <code>--gl=angle --concurrency=4</code>). Times scale with CPU cores and scene complexity; pure 2D React scenes render faster than heavy WebGL/3D.</sub>
 
 ---
 
