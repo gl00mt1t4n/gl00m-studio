@@ -45,8 +45,8 @@
       <sub><code>02</code> · Pixel-measured QA</sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/showcase/03_code.jpg" alt="TypeScript composition" width="100%" /><br />
-      <sub><code>03</code> · TypeScript composition</sub>
+      <img src="docs/showcase/03_deterministic.jpg" alt="Deterministic renders" width="100%" /><br />
+      <sub><code>03</code> · Deterministic renders</sub>
     </td>
   </tr>
 </table>
@@ -65,11 +65,12 @@ cd gl00m-studio
 pnpm install
 pnpm doctor  # checks node, pnpm, ffmpeg, uv, yt-dlp and prints install hints
 pnpm check   # typecheck + unit tests + smoke renders
+
+# Optional: install the skill globally if you want to run it from other folders
+npx skills add gl00mt1t4n/gl00m-studio
 ```
 
 Open Claude Code, Codex, Cursor, OpenCode, or OMP inside `gl00m-studio/` and tell it what you want to make. It reads `AGENTS.md` and `skills/gl00m-studio/SKILL.md` automatically, helps install anything missing from `pnpm doctor`, and runs a quick first-time **Stage 0** setup to create your own private, gitignored `IDENTITY.md`.
-
-*(Optional: if you also want to trigger the skill from other project folders after cloning, run `npx skills add gl00mt1t4n/gl00m-studio`.)*
 
 ---
 
