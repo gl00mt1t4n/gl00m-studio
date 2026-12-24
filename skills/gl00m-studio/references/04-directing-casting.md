@@ -16,7 +16,7 @@ Before writing a single line of scene code:
 
 ## 3. Full Creative Freedom Across the Arsenal (Final State Within Identity)
 You have **full creative freedom** to use whatever building blocks serve the vision — as long as the **final rendered state** lives cleanly within `IDENTITY.md` + the video's active palette:
-- **Studio Primitives (`src/primitives/`, `PRIMITIVES.md`):** `Camera`, `ImpactFlash`, `DitherBg`, `DitherImage`, `Wiper`, `MorphShape`, plus any promoted house primitives.
+- **Studio Primitives (`src/primitives/`, `PRIMITIVES.md`):** `Camera`, `ImpactFlash`, `Wiper`, `MorphShape`, plus any personal house primitives you promote over time.
 - **940 `remocn.dev` Components (`docs/remocn-index.tsv`):** `pnpm catalog search <keyword>` → `pnpm catalog add <name>`, adapted so its final rendered look matches `IDENTITY.md` + the active palette.
 - **30 GPU Shaders + Custom GLSL (`@paper-design/shaders-react` / `ShaderMount`):** Always drive shader time deterministically from `useCurrentFrame()` (never wall-clock time).
 - **Real 3D WebGL (`@remotion/three` + `three` + `@react-three/fiber` + `@react-three/drei`):** Drive all transforms from `useCurrentFrame()`, styled/shaded so the final rendered look fits `IDENTITY.md` + the active palette.

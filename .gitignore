@@ -7,12 +7,19 @@ archive/
 scripts/__pycache__/
 SCRATCHPAD.md
 
-# Personal visual identity & in-house brand themes (create yours via Stage 0 or IDENTITY.example.md)
+# Personal visual identity, themes & house primitives (create yours via Stage 0 / Promote-on-Use)
 IDENTITY.md
 docs/identity/
 src/lib/themes/studio_noir.ts
 src/lib/themes/blood_proof.ts
 docs/themes/studio_noir.*
+src/primitives/DitherBg.tsx
+src/primitives/DitherImage.tsx
+src/videos/DitherProof.tsx
+src/videos/DitherPulseProof.tsx
+src/videos/DitherWiperProof.tsx
+docs/previews/piece4a_dither_bg.png
+docs/previews/piece4bc_dither_wiper.png
 
 # Local audio/media assets (bring your own track via scripts/crate.py, beats.py, or lyrics.py)
 public/audio/*.wav

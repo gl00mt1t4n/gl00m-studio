@@ -151,87 +151,10 @@ Short frame-accurate impact hits: color/exposure overlays, scene-splitting disto
 
 ---
 
-## Piece 4 · Dither & Wiper
-
-### 4A · `DitherBg` (`src/primitives/DitherBg.tsx`)
-Deterministic WebGL monochrome shader background powered by `@paper-design/shaders-react`. Driven purely by `useCurrentFrame()` (`speed={0}`), with seeded variation and beat-reactive sliders.
-
-- **Proof compositions:**
-  - `DitherProof` (12 presets) — `pnpm render src/index.ts DitherProof out/dither_proof.mp4`
-  - `DitherPulseProof` (beat-reactive modes) — `pnpm render src/index.ts DitherPulseProof out/dither_pulse_proof.mp4`
-
-![All 12 DitherBg presets (row 1: bayerWarp, bayerSimplex, bayerSwirl, bayerRipple; row 2: bayerSphere, bayerWave, bayerDots, neuroInk; row 3: grainNoir, godRays, smokeRing, dotGrid)](docs/previews/piece4a_dither_bg.png)
-
-#### Presets (`preset`)
-- **Ordered 1-bit Bayer (7):** `"bayerWarp"` (default), `"bayerSimplex"`, `"bayerSwirl"`, `"bayerRipple"`, `"bayerSphere"`, `"bayerWave"`, `"bayerDots"`
-- **Atmospheric / Geometric (5):** `"neuroInk"`, `"grainNoir"`, `"godRays"`, `"smokeRing"`, `"dotGrid"`
-
-#### `DitherBg` Props
-
-| Prop | Type | Default | What changing it does |
-|---|---|---|---|
-| `preset` | `DitherPreset` | `"bayerWarp"` | Selects one of the 12 shader surfaces. |
-| `seed` | `number \| string` | `0` | Deterministic hash that shifts starting time, rotation, and UV offset so surfaces look distinct across videos. `0` / `""` disables offset. |
-| `motionSpeed` | `number` | `0.6` | Base animation speed multiplier (`0` = static surface). |
-| `timeOffsetMs` | `number` | `0` | Explicit shader time offset in ms (adds on top of `seed`). |
-| `pulse` | `number` (`0..1`) | `0` | Instantaneous beat pulse (from `beatDecay` / `onsetDecay`) for `particles`, `glow`, and `zoom`. |
-| `pulseIntegral` | `number` | `0` | Monotonic beat energy (from `beatIntegral`) for forward-only `surge` kicks. |
-| `pulseMode` | `"surge" \| "particles" \| "glow" \| "zoom" \| "surge+particles" \| "surge+glow"` | `"surge"` | Which shader properties react to beats. |
-| `surgeMs` | `number` | `2400` | Forward shader time (ms) added per unit of `pulseIntegral` in `surge` modes. |
-| `particlePunch` | `number` | `3.0` | Extra pixel/dot size added at `pulse=1` in `particles` modes. |
-| `glowPunch` | `number` | `0.45` | Extra foreground brightness/bloom added at `pulse=1` in `glow` modes. |
-| `zoomPunch` | `number` | `0.06` | Extra scale added at `pulse=1` in `zoom` mode. |
-| `colorBack` | `string` | `"#060606"` | Dark background hex color. |
-| `colorFront` | `string` | per-preset | Overrides foreground ink/dither hex color. |
-| `size` | `number` | per-preset | Overrides Bayer pixel size or `dotGrid` dot size in px. |
-| `scale` | `number` | `1.0` | Pattern zoom multiplier. |
-| `shape` | `DitheringShape` | per-preset | Overrides underlying shape for Bayer presets. |
-| `ditherType` | `"2x2" \| "4x4" \| "8x8" \| "random"` | per-preset | Overrides Bayer matrix size. |
-| `opacity` | `number` (`0..1`) | `1` | Overall layer opacity. |
-| `vignette` | `number` (`0..1`) | `0.45` | Radial dark edge vignette strength (`0` = none). |
-
----
-
-### 4B · `DitherImage` (`src/primitives/DitherImage.tsx`)
-Applies real WebGL 1-bit Bayer dithering or manga halftone screentone to any image (`public/` path or URL). Preloads the image via `delayRender()` so frame 0 is guaranteed ready. Locked static by default (`resolve = 0`).
-
-- **Proof composition:** `DitherWiperProof` (`pnpm render src/index.ts DitherWiperProof out/dither_wiper_proof.mp4`)
-
-![DitherImage + Wiper proof (stepped resolve, horizontal Bayer wipe, diagonal halftone wipe)](docs/previews/piece4bc_dither_wiper.png)
-
-#### `DitherImage` Props
-
-| Prop | Type | Default | What changing it does |
-|---|---|---|---|
-| `src` | `string` | required | Image path relative to `public/` or `http(s):`/`data:` URL. |
-| `mode` | `"bayer" \| "halftone"` | `"bayer"` | `"bayer"` = 1-bit ordered Bayer pixels; `"halftone"` = manga dot screentone. |
-| `fit` | `"cover" \| "contain"` | `"cover"` | How the image fits the frame. |
-| `colorBack` | `string` | `"#060606"` | Background color when `originalColors` is `false`. |
-| `colorFront` | `string` | `"#F0F0EA"` | Foreground ink/dot color when `originalColors` is `false`. |
-| `colorHighlight` | `string` | `colorFront` | Optional 3rd highlight color for `bayer` mode. |
-| `originalColors` | `boolean` | `false` | `false` = monochrome ink palette; `true` = dithered original image colors. |
-| `inverted` | `boolean` | `false` | Inverts source luminance. In `halftone` mode: `false` = light-paper manga print, `true` = dark-noir ink. |
-| `scale` | `number` | `1` | Image zoom multiplier. |
-| `ditherType` | `"2x2" \| "4x4" \| "8x8" \| "random"` | `"4x4"` | Bayer matrix type (`bayer` mode). |
-| `size` | `number` | `2.5` | Target Bayer pixel size in px (`bayer` mode). |
-| `colorSteps` | `number` (`1..7`) | `2` | Color quantization levels (`2` = crisp 1-bit) (`bayer` mode). |
-| `resolve` | `number` (`-1..1`) | `0` | Dither resolve knob (`bayer` mode). `0` = locked static at `size`. Positive `0..1` resolves coarse (`size + resolve * 10`) → crisp (`size`). Negative `-1..0` resolves crisp → coarse. |
-| `resolveSteps` | `number` | `0` | `0` = smooth cubic ease; `>= 2` = discrete stepped snaps (e.g. `4` snaps cleanly on beats with no continuous shimmer). |
-| `resolveFrames` | `number` | `36` | Duration of the resolve in frames (`36` = 0.6s at 60fps). |
-| `resolveDelay` | `number` | `0` | Frames to hold before the resolve begins. |
-| `halftoneType` | `HalftoneType` | `"classic"` | Dot pattern style (`halftone` mode). |
-| `halftoneGrid` | `"square" \| "hex"` | `"hex"` | Dot grid geometry (`halftone` mode). |
-| `halftoneSize` | `number` (`0.01..1`) | `0.18` | Cell size relative to image box (`halftone` mode). Smaller = finer dots. |
-| `radius` | `number` (`0..2`) | `1.15` | Max dot radius relative to cell (`halftone` mode). |
-| `contrast` | `number` (`0..1`) | `0.55` | Source image contrast before dot sampling (`halftone` mode). |
-| `grainOverlay` | `number` (`0..1`) | `0.15` | Print paper grain strength (`halftone` mode). |
-
----
-
-### 4C · `Wiper` (`src/primitives/Wiper.tsx`)
+## Piece 4 · `Wiper` (`src/primitives/Wiper.tsx`)
 Deterministic clip-path split-screen reveal between a `before` layer and an `after` layer, with an optional glowing hairline divider and corner labels.
 
-- **Proof composition:** `DitherWiperProof` (see preview strip above)
+- **Proof composition:** `SfxProof` (Beat 4 diagonal wipe)
 
 #### `Wiper` Props
 

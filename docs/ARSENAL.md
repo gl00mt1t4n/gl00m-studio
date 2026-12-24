@@ -7,8 +7,6 @@ Before writing scene code, inspect this index so you compose with real VFX, shad
 ## 1. Studio Cinematography Primitives (`src/primitives/` — full API in `PRIMITIVES.md`)
 - `Camera` (`src/primitives/Camera.tsx`) — keyframed 2D/2.5D pan, zoom, rotate, tilt, hit-stops, micro-shake, zoom punch, velocity motion blur.
 - `ImpactFlash` (`src/primitives/ImpactFlash.tsx`) — full-frame invert, slash/slice cleave, camera shutter slam, chromatic split.
-- `DitherBg` (`src/primitives/DitherBg.tsx`) — deterministic WebGL Bayer/halftone warp shader driven by beat integrals.
-- `DitherImage` (`src/primitives/DitherImage.tsx`) — 1-bit Bayer 4×4 and manga halftone image plates.
 - `Wiper` (`src/primitives/Wiper.tsx`) — hard-edge directional / diagonal wipes between scenes or plates.
 - `MorphShape` (`src/primitives/MorphShape.tsx`) — deterministic `flubber` SVG path morphs (`1→1`, `1→4` split, `4→1` combine).
 - `src/lib/beats.ts` — `beatToFrame`, `barToFrame`, `dropToFrame`, `markerToFrame`, `beatDecay`, `onsetDecay`, `beatIntegral`, `onsetIntegral`.

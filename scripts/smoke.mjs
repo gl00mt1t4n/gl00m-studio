@@ -8,8 +8,6 @@ const studioDir = path.resolve(import.meta.dirname, "..");
 const CHECKS = [
   { id: "CameraProof", frame: 120 },
   { id: "ImpactProof", frame: 380 }, // peak `slice` frame
-  { id: "DitherProof", frame: 22 },
-  { id: "DitherWiperProof", frame: 225 }, // mid horizontal wiper
   { id: "MorphProof", frame: 225 }, // mid 1->4 split
   { id: "SfxProof", frame: 122 }, // impact slice + sfx
 ];

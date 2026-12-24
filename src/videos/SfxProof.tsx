@@ -1,7 +1,6 @@
 import React from "react";
-import { AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Easing, Sequence, interpolate, useCurrentFrame } from "remotion";
 import { Camera } from "../primitives/Camera";
-import { DitherImage } from "../primitives/DitherImage";
 import { ImpactFlash } from "../primitives/ImpactFlash";
 import { MorphShape } from "../primitives/MorphShape";
 import { Sfx } from "../primitives/Sfx";
@@ -12,14 +11,13 @@ import { rectPath } from "../lib/shapes";
  * Piece #6 Visual + Audio Proof — Sfx.tsx (`@remotion/sfx`) paired with Pieces #2–#5.
  *  1. Beat 1 (0–90f):   Camera whip-pan + `whip`
  *  2. Beat 2 (90–180f): ImpactFlash `slice` + `shutterModern` + `dramaticBoomer`
- *  3. Beat 3 (180–270f): DitherImage 4-step resolve + 4x pitched `uiSwitch`
+ *  3. Beat 3 (180–270f): 4-step geometric cadence + 4x pitched `uiSwitch`
  *  4. Beat 4 (270–360f): Wiper diagonal sweep + `whoosh` + `shutterOld`
  *  5. Beat 5 (360–450f): MorphShape 1->4 split + `mouseClick` + `ding`
  */
 
 const BEAT_LEN = 90; // 1.5s per beat at 60fps -> 7.5s total
 export const SFX_PROOF_DURATION = BEAT_LEN * 5;
-const IMG_PATH = "footage/eva_red.png";
 
 const GridBg: React.FC = () => (
   <AbsoluteFill
@@ -157,16 +155,36 @@ const Beat3SteppedClicks: React.FC = () => {
       <Sfx atFrame={20} name="uiSwitch" volume={0.62} playbackRate={1.0} />
       <Sfx atFrame={30} name="uiSwitch" volume={0.65} playbackRate={1.08} />
       <Sfx atFrame={40} name="uiSwitch" volume={0.72} playbackRate={1.16} />
-      <DitherImage
-        src={IMG_PATH}
-        mode="bayer"
-        fit="cover"
-        size={2.5}
-        resolve={1}
-        resolveSteps={4}
-        resolveFrames={40}
-        resolveDelay={10}
-      />
+      <AbsoluteFill
+        style={{
+          justifyContent: "center",
+          alignItems: "center",
+          flexDirection: "row",
+          gap: 36,
+        }}
+      >
+        {[10, 20, 30, 40].map((t, idx) => (
+          <div
+            key={t}
+            style={{
+              width: 180,
+              height: 180,
+              borderRadius: 16,
+              border: "2px solid #F0F0EA",
+              backgroundColor: local >= t ? "#F0F0EA" : "transparent",
+              color: local >= t ? "#060606" : "#666",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontFamily: "monospace",
+              fontSize: 42,
+              fontWeight: 700,
+            }}
+          >
+            0{idx + 1}
+          </div>
+        ))}
+      </AbsoluteFill>
       <Hud
         title="PIECE #6 · 3/5 · STEPPED RESOLVE"
         sfxLabel="SFX: 4× pitched uiSwitch (0.92 → 1.16)"
@@ -190,15 +208,38 @@ const Beat4WiperWhoosh: React.FC = () => {
       <Wiper
         axis="diagonal"
         progress={progress}
-        before={<DitherImage src={IMG_PATH} mode="halftone" fit="cover" halftoneSize={0.14} />}
-        after={
-          <Img
-            src={staticFile(IMG_PATH)}
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          />
+        before={
+          <AbsoluteFill
+            style={{
+              backgroundColor: "#0B0B0D",
+              justifyContent: "center",
+              alignItems: "center",
+              fontFamily: "monospace",
+              fontSize: 72,
+              color: "#F0F0EA",
+              letterSpacing: "0.18em",
+            }}
+          >
+            PLATE A
+          </AbsoluteFill>
         }
-        beforeLabel="MANGA HALFTONE"
-        afterLabel="FULL COLOR"
+        after={
+          <AbsoluteFill
+            style={{
+              backgroundColor: "#EFECE4",
+              justifyContent: "center",
+              alignItems: "center",
+              fontFamily: "monospace",
+              fontSize: 72,
+              color: "#0B0B0D",
+              letterSpacing: "0.18em",
+            }}
+          >
+            PLATE B
+          </AbsoluteFill>
+        }
+        beforeLabel="PLATE A"
+        afterLabel="PLATE B"
       />
       <Hud
         title="PIECE #6 · 4/5 · DIAGONAL WIPER"
