@@ -15,6 +15,7 @@ src/lib/themes/blood_proof.ts
 docs/themes/studio_noir.*
 src/primitives/DitherBg.tsx
 src/primitives/DitherImage.tsx
+src/primitives/OneLightPrint.tsx
 src/videos/DitherProof.tsx
 src/videos/DitherPulseProof.tsx
 src/videos/DitherWiperProof.tsx
