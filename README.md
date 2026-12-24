@@ -49,15 +49,26 @@
 
 ---
 
-## Premise
+## What You're Getting Into
 
-Most video tools force a choice: hand-keyframe a timeline in After Effects, or roll dice on a generative model that melts typography and ignores your layout.
+| | |
+|---|---|
+| **Your look, not a template** | First run builds your private `IDENTITY.md` from your own references ([template](IDENTITY.example.md), gitignored). Promote your own tuned components as you ship. |
+| **Any video, built from code** | Launch drops, technical explainers, product demos, vertical shorts, voiceover essays, silent loops, or standalone shaders — React, 940 `remocn` components, 30 GPU shaders, Three.js, and `<OffthreadVideo>` footage. |
+| **Flexible audio** | Music beat-mapping (`crate.py` / `beats.py`), Whisper word-level speech sync (`lyrics.py`), or silent — skip audio whenever you don't need it. |
+| **Checked from pixels** | Every preview runs through `scripts/time-overview.ts` and a fresh code-blind critic that inspects only the rendered frames before final 1080p60 render. |
 
-`gl00m-studio` is a deterministic 60fps [Remotion](https://remotion.dev) studio paired with an [Agent Skill](skills/gl00m-studio/SKILL.md). You direct; your coding agent assembles real components, shaders, 3D scenes, and live footage, then verifies motion from the rendered pixels.
+### Local Render Speeds
 
-- **Your visual identity stays yours.** On first run, the agent interviews you and writes a local, gitignored `IDENTITY.md` from your own references ([IDENTITY.example.md](IDENTITY.example.md)). As you make videos, you promote your own tuned wrappers into your personal kit. Nothing forces a shared house look.
-- **Any format, any audio mode.** Launch drops, technical explainers, product demos, vertical shorts, voiceover essays, silent README loops, or a standalone visual component. Music beat-mapping (`crate.py` / `beats.py`), Whisper word-level speech sync (`lyrics.py`), or no audio at all.
-- **Closed-loop pixel QA.** Every preview passes through `scripts/time-overview.ts` (contact sheets, 2-scale motion curve, flash-rate and settle checks) and a fresh, code-blind critic that inspects only the rendered frames before you polish and render 1080p60.
+Runs 100% locally — no discrete GPU, cloud render farm, or per-generation video API required.
+
+| Step | Measured Baseline |
+|---|---|
+| **4-Still Styleboard** | `~10s` |
+| **Pixel Motion QA (`time-overview.ts`)** | `~5s` |
+| **1080p60 Master** *(17.5s · 1,050 frames · custom WebGL)* | `2m 25s` |
+
+<sub>Measured on a laptop with integrated graphics (Intel Core Ultra 9 285H, <code>--gl=angle --concurrency=4</code>). Actual times scale with CPU cores and scene complexity — pure 2D React scenes render faster than heavy WebGL/3D.</sub>
 
 ---
 
