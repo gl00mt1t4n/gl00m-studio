@@ -96,13 +96,13 @@ flowchart LR
 | **4 · Direct & Cast** | Pitches 2–3 creative directions, builds the Remotion scene using any combination of primitives, 940 `remocn` components, 30 shaders, Three.js, and live footage, then renders **4 hero stills** (~10s). | **Gate 1:** Pick direction · **Gate 2:** Approve 4-Still Styleboard before full render |
 | **5 · Pixel QA & Render** | Renders a fast 720p60 preview, runs `scripts/time-overview.ts` (contact sheets, 2-scale motion curve, flash-rate & hold checks), and spawns a **fresh code-blind critic** that sees only rendered pixels (never `.tsx`). | **Gate 3:** Triage critic notes before polishing · **Gate 4:** Watch 720p60 → render 1080p60 master |
 
-### Promote-on-Use (Growing Your Own Kit)
+### Promote-on-Use (Compounding Personal Kit)
 
-The public repo intentionally avoids pre-baking one person's aesthetic into 940 components. Instead, `gl00m-studio` uses **Promote-on-Use**:
+The public repo intentionally avoids pre-baking one person's aesthetic into 940 components. Instead, `gl00m-studio` uses **auto-promote with easy veto**:
 
 1. During Stage 4, your agent pulls freely from the full arsenal (`remocn.dev`, Paper Shaders, Three.js, custom GLSL) and tunes the final look to your `IDENTITY.md`.
-2. At **Gate 4** (after a video ships and passes your eye test), the agent asks which newly adapted shaders, 3D rigs, or components earned promotion into your local `src/primitives/` house kit.
-3. Over time, your studio accumulates reusable, battle-tested building blocks tuned specifically to your taste—without bloating the base repo.
+2. Once you approve a finished video at **Gate 4**, the agent **automatically promotes** any genuinely reusable winners (shaders, 3D rigs, adapted components) into your local `src/primitives/` house kit and notes what it added in the wrap-up.
+3. Your personal studio compounds automatically with every video you ship—and if anything ever feels off later, just tell the agent to drop or rebuild it.
 
 ---
 

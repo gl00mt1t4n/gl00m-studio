@@ -22,7 +22,7 @@ Keep the human director actively in the loop at every creative checkpoint — ne
 | **2 · Audio / Speech** *(optional)* | [references/02-music-crate.md](references/02-music-crate.md) | **Music:** audition sliced `.wav`s (`crate.py`) + percussive beats (`beats.py`). **Voiceover/Vocals:** word-level sync (`lyrics.py`). **Silent / visual sandbox:** skip Stage 2 |
 | **3 · Look & Palette** | [references/03-look-type.md](references/03-look-type.md) | Anchor to `IDENTITY.md`; pitch **3 palette options (A / B / C)** for the human to pick |
 | **4 · Directing & Casting** | [references/04-directing-casting.md](references/04-directing-casting.md) | **Gate 1:** Direction + Palette pick → full creative freedom across arsenal (final state locked to `IDENTITY.md`) → **Gate 2:** 4-Still Styleboard check (~10s) before full render |
-| **5 · Critic Triage & Render** | [references/05-critic-render.md](references/05-critic-render.md) | 720p60 preview → `scripts/time-overview.ts` → identity-aware code-blind critic → **Gate 3:** human triages critic notes → polish → **Gate 4:** 720p watch → 1080p60 master & optional House Kit promotion |
+| **5 · Critic Triage & Render** | [references/05-critic-render.md](references/05-critic-render.md) | 720p60 preview → `scripts/time-overview.ts` → identity-aware code-blind critic → **Gate 3:** human triages critic notes → polish → **Gate 4:** 720p watch → 1080p60 master & auto-promote reusable winners |
 
 ## Global Rules
 - **Discuss before fetching or coding:** Always align on what the video should be and look like in Stage 1 first. Never force music search when the user wants a voiceover, a silent demo, or a standalone visual component.

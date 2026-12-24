@@ -31,7 +31,7 @@ Color is a **per-project variable**, never hardcoded to one scheme:
 ## 3. Full Creative Freedom Within Your Identity (Promote-on-Use)
 
 - Use any combination of `src/primitives/`, the 940 indexed `remocn.dev` components (`docs/remocn-index.tsv`), 30 Paper Shaders + custom GLSL `ShaderMount`, Three.js + `drei`, `@remotion/paths`, or `<OffthreadVideo>` live footage — ensuring the **final rendered state** stays within this identity.
-- After a video ships, promote any newly adapted components that passed the human eye test into `src/primitives/` so your personal house kit grows organically.
+- Once you approve a finished video, your agent automatically promotes any genuinely reusable winners into local `src/primitives/` and lists them in the wrap-up (easy veto: drop or rebuild anytime).
 
 ---
 
@@ -41,4 +41,4 @@ Never run a full video end-to-end as a black box. Pause for the human director a
 1. **Brief, Direction & Palette Pitch:** Discuss what the video should be and look like (format, aspect ratio, audio mode: music / voiceover / silent / standalone component), then pitch 2–3 directions + 3 palettes.
 2. **4-Still Styleboard Check (~10s):** Render 4 hero stills before rendering all frames.
 3. **Code-Blind Critic Triage:** Run `scripts/time-overview.ts` + a code-blind pixel critic, then triage defects with the human before polishing.
-4. **Watch Gate & House Kit Promotion:** Review the 720p60 preview → render 1080p60 master → promote any winners into `src/primitives/`.
+4. **Watch Gate & Auto-Promote:** Review the 720p60 preview → render 1080p60 master → agent auto-promotes reusable winners into local `src/primitives/` and reports what it added.

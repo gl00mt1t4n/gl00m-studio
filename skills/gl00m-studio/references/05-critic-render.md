@@ -44,4 +44,4 @@ Spawn a **fresh** subagent as the identity-aware, code-blind aesthetic critic:
 ```bash
 pnpm render src/index.ts <CompositionId> out/<slug>.mp4 --gl=angle --concurrency=4
 ```
-2. **Promote-on-Use Check:** Ask the human if any newly adapted 3D rig, shader wrapper, or `remocn` component from this video earned promotion into the Curated House Kit (`src/primitives/`).
+2. **Auto-Promote Reusable Winners:** Automatically extract any genuinely reusable winners (shaders, 3D rigs, adapted components) from the approved video into local `src/primitives/` and list what was added in the wrap-up so the user's personal kit compounds automatically (easy veto: drop or rebuild anytime if the user asks).
