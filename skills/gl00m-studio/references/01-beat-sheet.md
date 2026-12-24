@@ -1,13 +1,24 @@
-# Stage 1 · Beat-Sheet
+# Stage 1 · Creative Brief, Format & Beat-Sheet
 
-Before touching audio, themes, or Remotion, lock a tight **4–6 beat script** (`12–20s` total @ 60fps).
+**Always start here before touching audio, themes, or code.** Talk through what the user actually wants to make so the pipeline adapts to the video — not the other way around.
 
-## Rules
-0. **Dig through the source first (mandatory):** Before scripting a single beat, inspect the target project's actual repository, source files, `git log`, benchmarks, tests, local docs/databases, and live screenshots or screen recordings. Every claim, number, code snippet, and visual prop must come from real artifacts you verified — never invent details from a one-line prompt.
-1. **1-sentence thesis:** State the single undeniable technical hook or visual claim (e.g. *"Videos directed by coding agents. Zero After Effects."*).
-2. **Proof per beat (zero filler):** Every 2–4s beat must show concrete evidence — real code, real terminal output, real benchmark numbers, or a live visual mechanism. Never write empty keynote slogans.
-3. **Structure (4–6 beats):**
-   - **Beat 1 (Hook, `0–3s`):** Instant visual grab + thesis that reads even on muted autoplay.
-   - **Beats 2–4 (Mechanism & Escalation, `3–13s`):** Escalate kinetic intensity across the core proof.
-   - **Beat 5 (Closer, last `1.5–2s`):** Crisp brand/URL end card that settles completely rock-still before fading to black.
-4. **Snap to the track in Stage 2:** Beat timestamps are provisional until Stage 2 generates `<slug>.beats.json`; once the track is picked, align cuts to exact `bars[]`, `drops[]`, and snare/vocal cues.
+## 1. Discuss Scope, Look & Format First
+Before proposing songs or writing scripts, clarify:
+1. **What are we making?**
+   - Full video (launch drop, technical explainer, product walkthrough, changelog, vertical short, video essay) **or** a standalone visual/component experiment?
+2. **What should it look and feel like?**
+   - Visual vibe, aspect ratio (`16:9` widescreen, `9:16` vertical short, `1:1` square), and rough duration (`5s` loop, `15–20s` drop, `30–90s` explainer, etc.).
+3. **Audio mode (flexible — never force music):**
+   - **Music-driven** → proceed to Stage 2 (`crate.py` / `beats.py` + optional `lyrics.py`).
+   - **Voiceover / AI TTS** (recorded or generated narration, with or without a quiet music bed) → align scenes & captions to spoken words via `scripts/lyrics.py` in Stage 2.
+   - **Silent / visual-only** (README embed, mute social loop, UI/shader/component prototype) → **skip Stage 2** and time scenes directly in frames/seconds.
+
+## 2. Ground Every Beat in Real Artifacts
+- **Dig through the source first:** For project/product videos, inspect the real repository, source files, `git log`, benchmarks, tests, and live screenshots or screen recordings. Every claim, number, code snippet, and visual prop must come from real verified artifacts — never invent details from a one-line prompt.
+- **1-sentence thesis:** State the single undeniable technical hook or visual claim.
+- **Proof per beat (zero filler):** Every scene/beat should carry real code, real terminal/UI footage, real metrics, or a clear visual mechanism. Never write empty keynote filler.
+
+## 3. Lock the Scene / Beat-Sheet
+- **Short drops (`12–20s`):** 4–6 tight beats — Hook (`0–3s`) → Mechanism & Escalation → Crisp rock-still Closer (`>= 1.2s`).
+- **Explainers / Demos (`30–90s`):** Clear chapter structure with breathing room for code/UI legibility and spoken pacing.
+- **Standalone visual / component test:** Single focused scene spec (what motion, shader, or interaction we're proving).

@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "doctor": "node scripts/doctor.mjs",
     "dev": "remotion studio",
     "render": "node scripts/render.mjs",
     "catalog": "node scripts/catalog.mjs",

@@ -3,10 +3,19 @@ out/
 .remotion/
 crate/
 studio/crate/
+archive/
 scripts/__pycache__/
 SCRATCHPAD.md
 
-# Local audio/media assets (bring your own track via scripts/crate.py or scripts/beats.py)
+# Personal visual identity & in-house brand themes (create yours via Stage 0 or IDENTITY.example.md)
+IDENTITY.md
+docs/identity/
+src/lib/themes/studio_noir.ts
+src/lib/themes/blood_proof.ts
+docs/themes/studio_noir.*
+
+# Local audio/media assets (bring your own track via scripts/crate.py, beats.py, or lyrics.py)
 public/audio/*.wav
 public/audio/*.mp3
+public/audio/*.lyrics.json
 public/footage/eva_red.png

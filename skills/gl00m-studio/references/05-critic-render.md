@@ -4,7 +4,8 @@ Never ship a video that was only checked as isolated stills. Stage 5 closes the 
 
 ## 1. Fast 720p60 Preview Render (Rolling-Window ETA)
 ```bash
-pnpm render src/index.ts <CompositionId> out/<slug>_preview_1.mp4 --scale=0.67 --concurrency=50%
+# Use --gl=angle --concurrency=4 for WebGL / Three.js / heavy shader scenes
+pnpm render src/index.ts <CompositionId> out/<slug>_preview_1.mp4 --scale=0.67 --gl=angle --concurrency=4
 ```
 
 ## 2. Pixel-Measured Motion Diagnostic (`scripts/time-overview.ts`)
@@ -21,21 +22,26 @@ Outputs:
 - `overview.json`: exact `final_hold_s`, `blank_stretches`, `max_flashes_per_s`, `hold_still_changing`, `short_lived_content`, and `segments`.
 
 **Immediate red flags:**
-- `final_hold_s < 1.0` → end card cuts off too fast.
-- `slow` segment band during a high-energy musical escalation (e.g. snare pickup / drop).
-- `hold_still_changing` non-empty → unwanted drift/jitter during a held title.
+- `final_hold_s < 1.0` → end card cuts off too fast (for full videos).
+- `slow` segment band during an intended high-energy moment.
+- `hold_still_changing` non-empty → unwanted drift/jitter during a held title or diagram.
 
-## 3. Design-Blind Critic Loop
-Spawn a **fresh** subagent as the design-blind aesthetic critic:
-- **Integrity Rule:** Give it ONLY the brief + `out/overview_<slug>_v1/` (`overview-*.png`, `settle-*.png`, `overview.json`) + the rendered `.mp4` (so it can pull native-res crops via `ffmpeg`). It **NEVER** reads `.tsx`, `.ts`, or design docs.
+## 3. Human Gate 3 · Identity-Aware, Code-Blind Critic Triage
+Spawn a **fresh** subagent as the identity-aware, code-blind aesthetic critic:
+- **Integrity Rule:** Give it ONLY:
+  1. `IDENTITY.md` + any visual references cited in `docs/identity/`,
+  2. The video brief + chosen palette,
+  3. `out/overview_<slug>_v1/` (`overview-*.png`, `settle-*.png`, `overview.json`) + the rendered `.mp4` (for native-res crops via `ffmpeg`).
+  It **NEVER** reads `.tsx`, `.ts`, or source code.
 - **Verdict Format:**
-  - `FIRST LOOK` (3–4 sentences: hierarchy, palette coherence, motion arc, brief landing).
+  - `FIRST LOOK` (3–4 sentences: visual identity alignment, hierarchy, palette coherence, motion arc, brief landing).
   - Numbered defects (`id | where_when | claim | severity: high | med | low`) — pixel-grounded phenomena ONLY, zero code prescriptions.
   - `OVERALL` + final line `CONVERGED: YES` or `CONVERGED: NO`.
-- If `CONVERGED: NO`, hand the verbatim defect list + any user notes back to the builder for a targeted polish pass, re-render 720p60, and re-verify with `time-overview.ts`.
+- **Human Triage Before Polishing:** Present the critic's defect list to the human director first (*"Which of these do you agree with, which are intentional style choices to keep, and anything else you want adjusted?"*) before sending the approved list to the builder for a polish pass.
 
-## 4. User Review Gate → 1080p60 Final Master
-Once the user approves the 720p60 preview, render the 1080p60 master:
+## 4. Human Gate 4 · Watch Gate → 1080p60 Master & House Kit Promotion
+1. Once the human approves the 720p60 preview, render the 1080p60 master:
 ```bash
-pnpm render src/index.ts <CompositionId> out/<slug>.mp4 --concurrency=50%
+pnpm render src/index.ts <CompositionId> out/<slug>.mp4 --gl=angle --concurrency=4
 ```
+2. **Promote-on-Use Check:** Ask the human if any newly adapted 3D rig, shader wrapper, or `remocn` component from this video earned promotion into the Curated House Kit (`src/primitives/`).

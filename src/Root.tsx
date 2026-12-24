@@ -8,22 +8,11 @@ import { DITHER_WIPER_PROOF_DURATION, DitherWiperProof } from "./videos/DitherWi
 import { IMPACT_PROOF_DURATION, ImpactProof } from "./videos/ImpactProof";
 import { MORPH_PROOF_DURATION, MorphProof } from "./videos/MorphProof";
 import { SFX_PROOF_DURATION, SfxProof } from "./videos/SfxProof";
-import { STUDIO_DROP_DURATION, STUDIO_DROP_FPS, StudioDrop } from "./videos/StudioDrop";
 import {
-  STUDIO_DROP_GPT_DURATION,
-  STUDIO_DROP_GPT_FPS,
-  StudioDropGpt,
-} from "./videos/StudioDropGpt";
-import {
-  STUDIO_DROP_OPUS_DURATION,
-  STUDIO_DROP_OPUS_FPS,
-  StudioDropOpus,
-} from "./videos/StudioDropOpus";
-import {
-  STUDIO_DROP_OPUS_V2_DURATION,
-  STUDIO_DROP_OPUS_V2_FPS,
-  StudioDropOpusV2,
-} from "./videos/StudioDropOpusV2";
+  STUDIO_DROP_ONE_LIGHT_DURATION,
+  STUDIO_DROP_ONE_LIGHT_FPS,
+  StudioDropOneLight,
+} from "./videos/StudioDropOneLight";
 
 const EmptyCanvas: React.FC = () => {
   return <AbsoluteFill style={{ backgroundColor: "#000000" }} />;
@@ -98,34 +87,10 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
       />
       <Composition
-        id="StudioDrop"
-        component={StudioDrop}
-        durationInFrames={STUDIO_DROP_DURATION}
-        fps={STUDIO_DROP_FPS}
-        width={1920}
-        height={1080}
-      />
-      <Composition
-        id="StudioDropGpt"
-        component={StudioDropGpt}
-        durationInFrames={STUDIO_DROP_GPT_DURATION}
-        fps={STUDIO_DROP_GPT_FPS}
-        width={1920}
-        height={1080}
-      />
-      <Composition
-        id="StudioDropOpus"
-        component={StudioDropOpus}
-        durationInFrames={STUDIO_DROP_OPUS_DURATION}
-        fps={STUDIO_DROP_OPUS_FPS}
-        width={1920}
-        height={1080}
-      />
-      <Composition
-        id="StudioDropOpusV2"
-        component={StudioDropOpusV2}
-        durationInFrames={STUDIO_DROP_OPUS_V2_DURATION}
-        fps={STUDIO_DROP_OPUS_V2_FPS}
+        id="StudioDropOneLight"
+        component={StudioDropOneLight}
+        durationInFrames={STUDIO_DROP_ONE_LIGHT_DURATION}
+        fps={STUDIO_DROP_ONE_LIGHT_FPS}
         width={1920}
         height={1080}
       />
