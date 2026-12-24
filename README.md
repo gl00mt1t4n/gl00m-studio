@@ -76,7 +76,7 @@ Open Claude Code, Codex, Cursor, OpenCode, or OMP inside `gl00m-studio/` and tel
 
 ## Pipeline
 
-The agent never runs blind end-to-end. You steer at each checkpoint:
+The agent never runs blind end-to-end. Every video moves through six stages with explicit human checkpoints:
 
 ```mermaid
 flowchart LR
@@ -87,9 +87,22 @@ flowchart LR
   S4 --> S5["5 · Pixel QA & Render\nCode-blind critic -> 1080p60"]
 ```
 
-- **Private visual identity (`IDENTITY.md`):** Seeded from [IDENTITY.example.md](IDENTITY.example.md) and gitignored by default. Your aesthetic and promoted house primitives stay yours—no shared template look.
-- **Flexible audio:** Percussive beat-mapping (`crate.py` / `beats.py`), Whisper word-level speech sync (`lyrics.py`) for voiceovers or vocals, or skip Stage 2 entirely for silent demos and standalone visual components.
-- **Pixel-measured QA (`scripts/time-overview.ts`):** Every preview is decoded into contact sheets, a 2-scale motion curve, and settle frames, then reviewed by a fresh code-blind critic that sees only the rendered pixels before you polish and render 1080p60.
+| Stage | What Happens | Human Checkpoint |
+|---|---|---|
+| **0 · Setup & Identity** | Runs `pnpm doctor` (helps install any missing tools). If `IDENTITY.md` doesn't exist yet, interviews you using [IDENTITY.example.md](IDENTITY.example.md) and saves your visual references locally (gitignored). | First run only — lock your visual identity once |
+| **1 · Brief & Format** | Reads the target repo/materials and discusses what the video should be and look like: full video (launch, explainer, demo, short) or standalone visual component, aspect ratio, duration, and audio mode (**music**, **voiceover**, or **silent**). | Lock brief, format, and beat/scene sheet |
+| **2 · Audio & Speech** *(optional)* | **Music:** fetches & slices audition clips (`crate.py`) and maps percussive beats/bars/drops (`beats.py`). **Voiceover / vocals:** extracts word-level frame timestamps via Whisper (`lyrics.py`). **Silent / visual sandbox:** skipped completely. | Pick winning track by ear (or skip) |
+| **3 · Palette** | Anchors to `IDENTITY.md` and proposes 3 distinct color palettes (`A / B / C`) tailored to the project, encoded as typed tokens in `src/lib/themes/`. | Pick palette `A`, `B`, `C`, or a hybrid |
+| **4 · Direct & Cast** | Pitches 2–3 creative directions, builds the Remotion scene using any combination of primitives, 940 `remocn` components, 30 shaders, Three.js, and live footage, then renders **4 hero stills** (~10s). | **Gate 1:** Pick direction · **Gate 2:** Approve 4-Still Styleboard before full render |
+| **5 · Pixel QA & Render** | Renders a fast 720p60 preview, runs `scripts/time-overview.ts` (contact sheets, 2-scale motion curve, flash-rate & hold checks), and spawns a **fresh code-blind critic** that sees only rendered pixels (never `.tsx`). | **Gate 3:** Triage critic notes before polishing · **Gate 4:** Watch 720p60 → render 1080p60 master |
+
+### Promote-on-Use (Growing Your Own Kit)
+
+The public repo intentionally avoids pre-baking one person's aesthetic into 940 components. Instead, `gl00m-studio` uses **Promote-on-Use**:
+
+1. During Stage 4, your agent pulls freely from the full arsenal (`remocn.dev`, Paper Shaders, Three.js, custom GLSL) and tunes the final look to your `IDENTITY.md`.
+2. At **Gate 4** (after a video ships and passes your eye test), the agent asks which newly adapted shaders, 3D rigs, or components earned promotion into your local `src/primitives/` house kit.
+3. Over time, your studio accumulates reusable, battle-tested building blocks tuned specifically to your taste—without bloating the base repo.
 
 ---
 
