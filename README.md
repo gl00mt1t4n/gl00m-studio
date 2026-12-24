@@ -32,26 +32,26 @@
 
 ---
 
-<!-- To embed an inline playable video on GitHub, drag-and-drop your .mp4 into the GitHub web editor here. -->
-
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="docs/showcase/01_sky.jpg" alt="WebGL and GLSL scene" width="100%" /><br />
+      <img src="docs/showcase/01_sky.jpg" alt="WebGL and GLSL scene" height="120" /><br />
       <sub><code>01</code> · WebGL + GLSL scene</sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/showcase/02_critic.jpg" alt="Pixel-measured QA" width="100%" /><br />
+      <img src="docs/showcase/02_critic.jpg" alt="Pixel-measured QA" height="120" /><br />
       <sub><code>02</code> · Pixel-measured QA</sub>
     </td>
     <td align="center" width="33%">
-      <img src="docs/showcase/03_deterministic.jpg" alt="Deterministic renders" width="100%" /><br />
+      <img src="docs/showcase/03_deterministic.jpg" alt="Deterministic renders" height="120" /><br />
       <sub><code>03</code> · Deterministic renders</sub>
     </td>
   </tr>
 </table>
 
-<p align="center"><sub>Frames from <a href="src/videos/StudioDropOneLight.tsx"><code>StudioDropOneLight</code></a>, directed by this studio for its own release.</sub></p>
+https://github.com/user-attachments/assets/a66a2401-dc86-4d89-b005-b1f1aca1d2ee
+
+<p align="center"><sub><a href="src/videos/StudioDropOneLight.tsx"><code>StudioDropOneLight</code></a> — directed by this studio for its own release.</sub></p>
 
 ---
 
