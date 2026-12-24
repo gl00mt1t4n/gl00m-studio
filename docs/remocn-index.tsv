@@ -1,0 +1,940 @@
+soft-blur-in	registry:component	Per-character fade-in with a gentle blur and upward motion. Apple's signature hero-title reveal.
+per-character-rise	registry:component	Letters slide up from below with no blur — crisp, deliberate, kinetic.
+bottom-up-letters	registry:component	Letters rise from below in a pronounced staircase, one symbol at a time, with zero blur.
+top-down-letters	registry:component	Letters descend from above in a pronounced staircase, one symbol at a time, with zero blur.
+spring-scale-in	registry:component	Words pop in with a soft overshoot scale, like a physical spring settling into place.
+micro-scale-fade	registry:component	A calm, tiny scale pop used as subtle premium polish for labels and headings.
+scale-down-fade	registry:component	Subtle premium settle-in with a restrained scale-down fade on exit.
+blur-out-up	registry:component	Words arrive clean and depart upward with increasing blur for airy exits.
+focus-blur-resolve	registry:component	A premium focus pull from heavy blur to crisp text, then a soft blur-out exit.
+lens-zoom	registry:component	A hard cut disguised as a lens punch-in: barrel distortion, zoom blur, chromatic split and camera shake around the splice.
+line-by-line-slide	registry:component	Each line enters from the left with a staggered slide and exits to the right for a flowing paragraph reveal.
+per-word-crossfade	registry:component	Words gently fade into place one after another, with a short vertical drift for a calm keynote rhythm.
+word-stream	registry:component	Voiceover-paced phrases that build word by word — the next word looms as a blurred ghost before it resolves, then the phrase cuts away.
+word-push	registry:component	A phrase builds from its first word centered: each next word drives in from the right and pushes the line left, easing into the new center.
+sheen-slide-in	registry:component	A title glides in from the right with an exponential settle and a slow final creep to center, while a gradient sheen sweeps once through the glyphs.
+squeeze-in	registry:component	Characters appear one by one on a tight stagger; when the last one lands, every letter gap compresses as one and the word squeezes together.
+fog-rise	registry:component	Display text resolves out of fog: characters sharpen from heavy blur center-out with vertical streaks dissolving above them, as if rising along the z-axis.
+caret-swap	registry:component	A gradient caret swells into a block that consumes the first phrase right-to-left, collapses back and types the second phrase out with a blinking caret.
+zoom-words	registry:component	A close-up word reveal: huge words fade into a long line while the camera rides the write head, the line streaming off-frame as the shot eases into focus.
+centered-word-build	registry:component	Words appear sharply from below while the centered phrase pushes cumulatively closer on every beat, then clears through a soft left-to-right opacity wipe.
+inline-pill-takeover	registry:component	A clipped pill expands inside a sentence, physically pushes the surrounding words apart, removes them through blur and takes over the frame with a fast camera punch-in.
+typed-split-wipe	registry:component	A centered cursorless type build holds, then exits through opposing fixed-layout glyph wipes that leave the anchor visible longest.
+shadow-sweep-text	registry:component	A line rises up and left while one dense dark shadow uncovers it and a second shadow sweeps back across it for the exit.
+outline-fill-track-text	registry:component	A rising lead word gives way to an outlined value that fills from left to right while both travel on one continuous track.
+gradient-scale-cut-text	registry:component	An oversized gradient reveal snaps to a separate compact blurred line that settles left while the reveal continues.
+rush-type	registry:component	A resting white word blasts through vertical scale motion, separating into energy-conserving RGB shutter trails before the next word resolves.
+extrude-pop	registry:component	A flat word pops up out of the plane on a solid colored 3D body, no camera involved.
+fade-through	registry:component	A Material-style content transition: old fades out, new fades in with a soft delay.
+shared-axis-y	registry:component	Per-word hard-cut transition with staircase timing for sharp editorial swaps.
+shared-axis-z	registry:component	Scale-based shared-axis transition for focus shifts and context depth.
+short-slide-right	registry:component	The whole phrase glides in from the left as one compact move while words reveal in sequence through opacity.
+kinetic-morph-text	registry:component	Letters lift, rotate, and softly reshape into editable phrases with sampled outline trails.
+kinetic-warp	registry:component	A coarse mesh warp bends a whole word in staccato beats, one axis per keyframe.
+kinetic-center-build	registry:component	A word appears in the center; each new word enters from the right and pushes the line until the full phrase locks centered.
+short-slide-down	registry:component	Each new word drops in from above into its own line and pushes the stack downward until a centered three-line composition locks in place.
+typewriter	registry:component	Character-by-character text reveal with a deterministic blinking cursor.
+inline-highlight	registry:component	Animates one word inside a sentence from a base color to a brand color.
+stretch-in	registry:component	Letters fly in from off-canvas and smear horizontally on the way — a vertex-lag deformation, not a scale.
+strikethrough-replace	registry:component	Draws a strike line across old text then reveals new text in its place.
+staggered-fade-up	registry:component	Words fade in and slide up one after another with a configurable delay.
+mask-reveal-up	registry:component	Lines reveal upward with a soft masked feel and compact stagger.
+tracking-in	registry:component	Letter-spacing collapses and blur clears with a springy motion.
+shimmer-sweep	registry:component	Light shine sweeps across muted text via background-clip:text.
+marker-highlight	registry:component	Colored marker block draws behind a phrase as the text color shifts.
+slot-machine-roll	registry:component	Vertical reel scrolls characters from one value to another.
+matrix-decode	registry:component	Random scramble resolves left-to-right into the target text.
+rgb-glitch-text	registry:component	Three RGB-offset text copies jitter for a brief glitch window.
+infinite-marquee	registry:component	Seamlessly looping horizontal text strip with optional stroke style.
+shader-mesh-gradient	registry:component	WebGL mesh gradient backdrop driven per-frame for deterministic Remotion renders.
+shader-mesh-gradient-dusk	registry:component	Violet dusk with coral and peach light drifting through deep indigo.
+shader-mesh-gradient-lagoon	registry:component	Bright aqua and teal shallows with a deep-blue undertow.
+shader-mesh-gradient-peach	registry:component	Warm peach and cream glow with a whisper of film grain.
+shader-mesh-gradient-aurora	registry:component	Cyan and violet ribbons swirling out of a near-black sky.
+shader-mesh-gradient-lavender	registry:component	Soft lilac and pink haze with grain-softened edges.
+shader-mesh-gradient-ember	registry:component	Molten orange and amber pooling in dark oxblood.
+shader-mesh-gradient-mint	registry:component	Airy mint and sky-blue pastel wash around a deeper green core.
+shader-mesh-gradient-synthwave	registry:component	Night-purple field lit by a warm coral sunset glow.
+shader-mesh-gradient-ink	registry:component	Monochrome ink folds in charcoal and silver with grain.
+shader-grain-gradient	registry:component	Grainy multi-stop gradient that drifts slowly with film-grain texture over the blend.
+shader-grain-gradient-sunrise	registry:component	Grainy wave of coral and gold rising over a plum night.
+shader-grain-gradient-nebula	registry:component	Magenta and cyan glow blooming from the corners of deep space.
+shader-grain-gradient-orb	registry:component	Large grainy sphere in periwinkle, violet and pink.
+shader-grain-gradient-horizon	registry:component	Peach horizon band rolling between navy and pale sky.
+shader-grain-gradient-blush	registry:component	Pastel pink and apricot blob morphing on warm off-white.
+shader-grain-gradient-tide	registry:component	Teal ripple ring pulsing out of a dark sea-green core.
+shader-grain-gradient-arcade	registry:component	Retro grainy dots in orange, yellow and green on black.
+shader-grain-gradient-dune	registry:component	Sandy grain wave in tan, caramel and rust.
+shader-grain-gradient-ultraviolet	registry:component	Electric magenta and blue blob morphing on ultraviolet black.
+shader-warp	registry:component	Domain-warped color field that folds and stretches like liquid.
+shader-warp-silk	registry:component	Violet and pink liquid silk folding in slow waves.
+shader-warp-sunset	registry:component	Marbled coral, peach and wine flowing like warm liquid.
+shader-warp-ocean	registry:component	Glossy aqua currents traced with dark ink edges.
+shader-warp-marble	registry:component	Cream and charcoal marble veins swirling together.
+shader-warp-acid	registry:component	Loud lime and cyan fluid swirling over black.
+shader-warp-cream	registry:component	Soft peach-to-coral cream gradient with a gentle drift.
+shader-warp-deep-sea	registry:component	Diagonal teal bands rippling through midnight blue.
+shader-warp-rose-gold	registry:component	Satin rose-gold folds with a soft sheen.
+shader-warp-storm	registry:component	Deep violet and lavender storm of marbled fluid.
+shader-swirl	registry:component	Concentric bands swirling around a center point.
+shader-swirl-candy	registry:component	Pastel pink, lilac and sky-blue spiral, soft and sweet.
+shader-swirl-sunburst	registry:component	Retro cream and orange bands sweeping in from above.
+shader-swirl-hypno	registry:component	High-contrast black and white hypnotic spiral.
+shader-swirl-neon	registry:component	Neon teal, purple and pink vortex around a dark core.
+shader-swirl-tide	registry:component	Silky blue bands twisting into a deep navy whirlpool.
+shader-swirl-citrus	registry:component	Juicy yellow, pink and green bands spiralling on cream.
+shader-swirl-ember	registry:component	Gold and orange fire bands spinning around a dark core.
+shader-swirl-lilac	registry:component	Dreamy lilac and baby-blue swirl around a dark eye.
+shader-swirl-retro	registry:component	Seventies spiral in orange, sand and teal.
+shader-water	registry:component	Caustic water-surface ripples with subtle refraction.
+shader-spiral	registry:component	Rotating spiral arms radiating from the center.
+shader-liquid-metal	registry:component	Molten metallic surface with flowing specular highlights.
+shader-color-panels	registry:component	Overlapping translucent color panels sliding past each other.
+shader-neuro-noise	registry:component	Organic neural-web noise field that slowly morphs.
+shader-perlin-noise	registry:component	Classic Perlin noise clouds drifting across the frame.
+shader-simplex-noise	registry:component	Simplex noise flow field, smoother than Perlin.
+shader-voronoi	registry:component	Animated Voronoi cells shifting and re-tessellating.
+shader-dot-orbit	registry:component	Dots orbiting on concentric paths across the frame.
+shader-dithering	registry:component	Ordered-dither shading over an animated gradient field.
+shader-god-rays	registry:component	Volumetric light rays radiating from an off-screen source.
+shader-smoke-ring	registry:component	Soft smoke ring curling and dissipating in place.
+shader-metaballs	registry:component	Organic blobs merging and splitting like lava.
+shader-pulsing-border	registry:component	Glowing border frame that pulses around the edges.
+simulated-cursor	registry:component	Animated mouse cursor moving between waypoints with click ripple feedback.
+swirl-dissolve	registry:component	A swirl shader transition that unwinds open and winds shut to reveal the next scene.
+dither-dissolve	registry:component	A dithering shader transition that dissolves one scene into the next.
+perlin-dissolve	registry:component	A perlin-noise shader transition that sweeps its noise threshold to dissolve one scene into the next.
+smoke-dissolve	registry:component	A smoke-ring shader transition that expands the ring outward to reveal the next scene.
+wave-wipe	registry:component	A grain-gradient wave that sweeps up across the frame, covering the outgoing scene and revealing the next one from below.
+ripple-zoom	registry:component	A grain-gradient ripple transition that flies the camera through the center of the rings while the next scene approaches from the depth.
+gooey-morph	registry:component	Bars fly in Tetris-style, land as a row, and melt into a word through a gooey blur-and-threshold morph.
+grain-dissolve	registry:component	A grain-gradient shader transition that disintegrates the outgoing scene into soft grainy shapes and condenses the next scene out of the noise.
+warp-dissolve	registry:component	A domain-warp shader transition that melts the outgoing scene into a folding color field and straightens back out into the next.
+whip-pan	registry:component	A whip-pan transition that flies both scenes through the frame in one move with velocity-based motion blur.
+push-through	registry:component	A dolly transition that blows the outgoing scene past the camera while the next one approaches from the depth.
+focus-pull	registry:component	A rack-focus transition that defocuses the outgoing scene into a bright blur and resolves the next one into focus.
+zoom-blur	registry:component	A depth punch-in transition that pushes the outgoing scene through the viewer while the incoming one resolves out of blur.
+rolodex-flip	registry:component	Cycles a word through a list of values with a 3D rolodex card flip while an invisible sizer keeps the line width and baseline stable.
+value-swap	registry:component	Swaps a value in place with a vertical slide — the old value exits up as the new one enters from below while an invisible sizer keeps the width stable.
+chat-to-preview-layout	registry:component	Two-column layout where chat shrinks and preview expands.
+animated-line-chart	registry:component	Line chart whose SVG path draws on from left to right with a leading dot.
+animated-bar-chart	registry:component	Bars spring up from the baseline in a staggered cascade.
+terminal-simulator	registry:component	Terminal window that types out commands and rolls old lines off the top.
+terminal-cursor-zoom	registry:component	Camera locked to the typing cursor, dollying across a terminal as a command types at high zoom.
+glass-code-block	registry:component	A premium frosted-glass code editor window with a regex tokenizer and line-by-line stagger reveal.
+glass-code-walk	registry:component	A camera that scans a glass code block top to bottom as it types, then pulls back to a centered hold.
+perspective-marquee	registry:component	A 3D-tilted infinite marquee with depth-of-field blur on items rolling toward the horizon.
+perspective-squeeze	registry:component	Two lines of heavy type endlessly trade height while corner-pinned perspective bends the flat stack into receding planes.
+ecosystem-constellation	registry:component	A central logo orbited by integration satellites with pulsing data lines.
+live-code-compilation	registry:component	Split-screen where typed code on the left snaps a live UI preview on the right, HMR-style.
+infinite-bento-pan	registry:component	A camera diagonally drifts across an oversized bento grid behind a soft vignette.
+github-sponsors	registry:component	Self-drawing Sponsors heart that docks to a header, every sponsor avatar blur-staggering into a grid, then a thank-you headline and a CTA. Single seek-safe timeline, 270 frames at 30fps.
+github-stars	registry:component	Inertial fly-through of a repo's stargazers with a synced count-up odometer that locks on the total. Horizontal 16:9 or vertical 9:16.
+number-wheel	registry:component	Mechanical odometer that rolls an integer up or down to its target, direction inferred from the values.
+rolling-number	registry:component	Odometer where every place rolls at its own speed, new places rising into view, settling exactly on the target value.
+x-follow-card	registry:component	Animated X profile follow card — spring bounce-in, staggered blur-in, a synthetic cursor that clicks Follow and flips it to Following. Light/dark, horizontal or vertical.
+x-followers-overview	registry:component	X follow notifications cycle through as 3D flipping text — '<name> followed you · 7h' — then the total follower count pops in with a confetti burst. Hardcoded sample list (X API ready). Light/dark, horizontal or vertical.
+claude-chat	registry:component	Animated Claude chat input — types a prompt character-by-character and the waveform button morphs into a terracotta send button the moment text appears. Warm light/dark themes.
+chat-gpt	registry:component	Animated ChatGPT composer — types a prompt into the pill input, the blue voice button morphs into a send button, and the suggestion chips fade out. Light/dark themes.
+v0	registry:component	Animated Vercel v0 composer — types a prompt into the dark textarea and the mic button morphs into a send button. Dark/light themes.
+claude-code	registry:component	Animated Claude Code CLI welcome screen — terminal window with a dashed welcome box, recent activity and what's new panels, and a prompt line that types a command with a block cursor. Dark/light themes.
+opencode	registry:component	Animated OpenCode TUI welcome screen — two-tone wordmark, an input box with a blue accent bar that types a query, a model status line, and command hints. Dark/light themes.
+chromatic-wave	registry:component	A soft wave travels down through the type; where it crosses, the letters ripple and split into RGB fringes.
+radial-burst	registry:component	Sculptural ribbons twist into a tilted ring and sweep outward through contour echoes for an expressive product introduction.
+confetti	registry:component	Deterministic confetti burst for Remotion — seeded particles with gravity, spin, and flutter so every render is identical. Fire it on any frame as a celebratory overlay.
+backdrop	registry:component	Configurable full-frame background (color / gradient / image / live component) with Screen Studio-style padding and a rounded, shadowed content frame.
+drift	registry:component	A slow linear camera push-in wrapper that scales its scene from 1 to 1+grow across the sequence so no frame is ever static.
+stage	registry:component	Place a screenshot, recording, or long page on a perspective studio plane and direct an integrated camera across it with timeline keyframes.
+logo-enter	registry:component	A stacked group of round brand chips that spring in one-by-one, then hold. Swap the logos to feature any set of marks. Horizontal or vertical stacking.
+handwrite	registry:component	Handwritten text laid down letter by letter on a quantized stop-motion clock, each glyph keeping its own slant and baseline wobble.
+ink-underline	registry:component	A hand-dragged brush underline that sweeps itself across in a few stop-motion poses, thinning to a dry tail.
+paper-wobble	registry:component	Per-pose reshoot jitter that makes any content feel hand-placed on a desk.
+ink-arrow	registry:component	A hand-drawn brush arrow that sweeps itself from one point to another, thickening into the head that pops on the final poses.
+paper-sticker	registry:component	A taped paper chip that slaps onto the scene over two stop-motion poses, keeping a hand-placed tilt and per-pose wobble.
+polaroid	registry:component	An instant-photo frame with a handwritten caption for video, images, or live compositions.
+hand-count	registry:component	A number that counts up in stop-motion poses, rewritten by hand at every pose and freezing still once it lands.
+brush	registry:component	Variable-width brush ribbons for Remotion. Pressure taper, grain displacement, and spine samplers shared by the ink marks.
+crumple-toss	registry:component	Crushes an element into a ball of paper and throws it out of frame on an arc, leaving the scene around it running.
+scribble-circle	registry:component	A brush circle swept around a region of the frame, opening thin and closing thick, with grain breaking up the dry opening.
+check-list	registry:component	A handwritten checklist that writes itself out in full, then ticks and strikes through every done item, one at a time.
+page-turn	registry:component	The exiting scene swings up and away like a notebook page in stop-motion poses, staying above the scene it reveals.
+stop-motion	registry:lib	Quantized stop-motion clock for Remotion. Stepped frames, stepped springs, deterministic hashing, and per-pose paper jitter.
+ascii-dissolve	registry:component	Dissolve one scene into the next through a drifting field of ASCII glyphs.
+caret-wipe	registry:component	Sweep a typing caret across the frame, wiping the outgoing scene into the next.
+icon-scatter	registry:component	Scatter a field of icons over the cut, hiding the scene swap at the field's peak.
+shader-caustics	registry:component	A field of refracted light — the bright filaments light makes through a rippling surface.
+shader-gem-smoke	registry:component	Paper's Gem Smoke shader driven by the frame — smoke flowing behind and inside a glassy logo.
+shader-strata	registry:component	Fine horizontal sediment layers displaced by fbm noise, each drifting at its own depth.
+shader-weave	registry:component	A woven substrate of warp and weft threads crossing on a domain-warped grid, with a travelling sheen.
+reel	registry:component	A fixed centered card where images stack on the z-axis and each blooms open over the last via a centre-out mask.
+scene-motion	registry:lib	The motion vocabulary scene content is built from: an exponential travel curve, a separate opacity ramp, three spring easings, and a compressing stagger.
+slide-swap	registry:component	A scene sequencer where the outgoing content is shoved off on an accelerating curve and the next springs in from the opposite edge, on one canvas, with no overlap.
+spring-settle	registry:component	A scene sequencer where the outgoing scene shrinks away as one group, the stage holds empty for a beat, and the next scene's items land staggered from above-1 scale.
+canvas-presentation	registry:lib	The html-in-canvas scaffolding the canvas transitions and scene filters share: support detection, a full-screen WebGL2 shader fed either both sides of a cut or the single scene a filter wraps, and routing to a CSS fallback where the browser lacks the API.
+ember-burn	registry:component	The outgoing frame catches fire where it is brightest, boils in the heat, chars at the rim, and blows away as sparks carrying its own colour.
+displacement	registry:component	The frame breaks into a grid of cells that shear apart into offset, colour-fringed tiles under film grain, then settle back carrying the next scene.
+hologram	registry:component	Play a scene as a projection: a ghost double shimmers off the image, emission lines structure it, and only what is bright enough carries through the dark volume it hangs in.
+security-cam	registry:component	Run a scene through a cheap recorder: macroblocks flatten under a starved bitrate, colour resolution collapses to half the luma, blacks crush and shadows crawl with sensor noise.
+tv-power-off	registry:component	End a scene the way a tube does: the picture collapses into a glowing horizontal line, the line pinches to a phosphor dot, the dot decays, and the frame is left dead black.
+camera-lens	registry:component	Put a scene behind real glass: resolution falls off toward the corners, highlights bloom through the optics, colour fringes at the edges — a screencast that reads as filmed rather than rendered.
+underwater-ripple	registry:component	Hold a scene under moving water: every pixel is read through a layered refraction field that closes on a whole number of cycles, with colour fringing where the water bends hardest.
+halftone-print	registry:component	Print a scene onto paper: each colour separates onto its own rotated screen of dots sized by the ink under them, slightly out of register the way a real press runs.
+ascii-render	registry:component	Redraw a live scene as ASCII: the frame divides into glyph cells and each one becomes the character matching the brightness of the picture inside it.
+pixelate-region	registry:component	Cover rectangles of a scene with an opaque mosaic while the rest passes through untouched — redact keys, addresses and personal data before a demo goes out.
+sustained-glitch	registry:component	Broadcast corruption held over a scene in scheduled bursts: slices tear sideways, channels split, and blocks fill with picture pulled from somewhere else — then the frame rests clean until the next hit.
+crt-screen	registry:component	Put a scene behind curved glass: the picture bulges out to the corners, an RGB phosphor mask and scanlines ride the curve, bright areas flood the mask, and the tube falls away into darkness at the rim.
+vhs-filter	registry:component	Hold a scene under analog tape: chroma bleeds sideways off every edge, rows wobble out of line, the bottom of the frame tears on the head switch, and luma noise settles over all of it.
+grid-wave	registry:component	A wave travels across the frame raising the picture into a grid of solid blocks with lit tops and shaded sides, which set back down carrying the next scene.
+particle-dissolve	registry:component	The frame is ground into drifting grey dust whose specks carry real fragments of the picture, and the next scene coalesces back out of the same dust.
+glitch-cut	registry:component	A broadcast-glitch hard cut: the frame tears into displaced slices with channel split and corrupted blocks, and the incoming scene takes over slice by slice at the peak.
+search-reveal	registry:component	Expanding construction circles snap into a search pill, type editable text, and reveal an abstract graphic panel.
+cursor-gravity	registry:component	A rounded triangular cursor tugs a button out of the screen edge with pulsed elastic resistance.
+type-fossil	registry:component	A readable word carries layers of fine contours, revises itself, then compresses into a clean typographic imprint.
+shader-seam	registry:component	Dissolve a stationary OpenShaders material to uncover the next scene.
+shader-text-reveal	registry:component	Reveal words through the original OpenShaders hero shader, then settle into white type.
+inline-word-roll	registry:component	Roll through words beside a fixed prefix with accelerating timing and smoothly centered width.
+shader-light-tunnel	registry:component	Fly straight through a tunnel made from the original OpenShaders hero shader.
+shader-spiral-pass	registry:component	Accelerate into the hero spiral and emerge through its soft center into the next scene.
+truchet-flip	registry:component	Quarter-circle Truchet tiles snap a quarter turn as a wave crosses the grid, rerouting continuous lines until they settle into concentric loops, a calm field, or a circle of small rings.
+mondrian-split	registry:component	Black lines cut the frame into a seeded De Stijl grid, primaries wipe into its cells, the grid reflows like rubber, and one cell pushes its own lines out past the edges to become a clean color field or the next scene.
+bauhaus-build	registry:component	Flat Bauhaus circles, arcs, squares and bars tumble corner over corner on a hidden grid into an asymmetric frieze, then rebuild into two friezes around an open band for the title.
+squiggle	registry:component	A flat line draws itself along a straight course as a traveling wave whose crests swim forward and calm down as the head runs out, in wave, zigzag, loop or coil shapes, then erases toward its end point.
+speed-lines	registry:component	Parallel streaks trail an element as it flies in at its real speed, the element stretching with that speed and landing with a squash and a small bounce as the streaks die, or radial lines rush in from the frame edges and snap onto one point for a manga-style impact frame.
+trim-burst	registry:component	A ring of short straight strokes shoots out from a point like Trim Paths: each end races ahead on a hard-braking ease-out while its start holds, then chases it on a smoother ease-in-out, so every stroke grows, travels and zips shut at its outer distance.
+keystroke	registry:component	Physical keycaps rise in for each shortcut, press in real order with the modifiers held while the letter taps, spring back with a small capped overshoot, and leave after an idle hold, firing on the same frames as the remocn-ui steps they trigger.
+code-morph	registry:component	A flat code editor that morphs between versions of a file, gliding each surviving token to its new line and column while removed code dissolves and new code fades in.
+agent-run	registry:component	Animated brand-neutral AI agent run — a Thinking status and short plan, tool calls whose spinners close into checks while a timer counts real seconds, then a markdown answer with citations and a code block that streams in irregular token bursts. Light/dark themes.
+selection-snap	registry:component	A thin word in a loose viewfinder snaps into a design-tool selection while it goes from Thin to Black, pops its handles and counts up a size badge.
+echo-stack	registry:component	A word focuses in at the center while outline copies of it unfold above and below and keep drifting, like the one clear line on a spinning drum.
+type-wall	registry:component	Rows of one word fill the frame, run in alternating directions at different speeds in heavy, narrow and outline faces, with an accent band through the middle.
+ring-text	registry:component	Text runs around a tilted 3D band that spins, reading on the near side and mirrored on the far side.
+period-drop	registry:component	A word rises out of its line, then a colored dot falls from above the frame, bounces with squash and stretch, and settles as the period.
+outline-trace	registry:component	Every glyph contour draws itself as a stroke, letter by letter, then the fill wipes up inside each letter and the stroke fades into it.
+glyph-anatomy	registry:component	A word builds as in a font editor, with metric guides, anchors along each contour and Bézier handles that pull straight segments into curves before the glyphs fill.
+stripe-type	registry:component	A word cut into horizontal bands, as in the IBM logo, slides together from alternating sides and locks, then can pass on through.
+path-ride	registry:component	A line draws itself along a curve with the text riding behind its head, then the curve pulls taut and the text settles on a straight, centered baseline.
+type-repeater	registry:component	An After Effects style repeater on a word, where copies unfold into a tunnel, a spiral or a fan behind it, breathe, then fold back into the word.
+caption-core	registry:lib	The timing engine every caption style shares: pages a timed transcript, finds the word being spoken and how far into it the voice is, and decides when a page leaves the screen.
+glide	registry:lib	Keeps text under a slow transform off the pixel grid: the lines of text under a moving transform lean by an angle too small to see, so they travel smoothly instead of clicking along pixel by pixel.
+frame-rate	registry:lib	Reads the frame and the video config on a 30 fps timeline at any composition frame rate, so a scene keeps its timing in seconds and gains new in-between frames at 60 fps.
+timeline	registry:lib	Keeps a component's schedule in a pure function of its props: named elements with a start, a length and beats, which a timing prop can move, trim or stretch one by one.
+caption-karaoke	registry:component	Transcript captions where each word fills with colour left to right exactly as it is spoken, the whole phrase readable before the voice reaches it.
+caption-highlight-box	registry:component	A solid box travels behind the word being spoken, sliding from word to word as the voice moves on.
+caption-active-pop	registry:component	The word being spoken turns to the accent colour and springs up in scale, then settles back as the voice moves on.
+caption-word-pop	registry:component	One large word at a time, each popping in on a spring the moment it is spoken.
+caption-bounce-in	registry:component	Each word springs up into place with a little overshoot the moment it is spoken, and the phrase builds word by word.
+caption-blur-in	registry:component	Each word resolves out of a soft blur the moment it is spoken, for captions that arrive quietly.
+caption-rise	registry:component	Each word slides up out of a mask at its baseline the moment it is spoken, with no bounce and no scale.
+caption-typewriter	registry:component	Each word types out character by character at the pace it is spoken, with a caret that blinks while the speaker pauses.
+caption-slot	registry:component	One short line at a time, each new phrase rolling up into place as the previous one rolls out the top.
+caption-subtitle	registry:component	Classic broadcast subtitles, a whole phrase on a translucent plate, with no word-level animation at all.
+caption-dim-progress	registry:component	The whole phrase sits on screen dimmed and each word brightens the moment it is spoken, with no motion at all.
+caption-underline	registry:component	A bar slides under the word being spoken, travelling from word to word while the text itself stays untouched.
+caption-scramble	registry:component	Each word arrives as random glyphs at the moment it is spoken and decodes left to right into the real letters.
+caption-weight	registry:component	The word being spoken swells from a light weight to a heavy one and relaxes as the voice moves on, with no layout shift.
+caption-emoji	registry:component	An emoji pops up above a chosen word the moment it is spoken and stays until the phrase leaves.
+caption-speaker	registry:component	Dialogue captions where every phrase takes its speaker's colour, so a conversation reads like a script.
+caption-stack	registry:component	Kinetic captions stacked a couple of words per line, with the keyword of each page set large on its own line.
+caption-outline	registry:component	Heavy-stroked captions that stay readable over any footage, with the spoken word switching to a contrast colour and nothing else moving.
+caption-marker	registry:component	Plain captions where the words that matter get a highlighter swipe the moment they are spoken.
+caption-stamp	registry:component	Plain captions where the words that matter slam down as a rubber stamp the moment they are spoken.
+caption-handwrite	registry:component	Each word is inked in by hand from left to right at the pace it is spoken, every word sitting at its own slight angle.
+caption-redact	registry:component	The whole phrase starts blacked out like a declassified file, and each bar pulls away the moment its word is spoken.
+caption-prosody	registry:component	Word size follows the delivery, so drawn-out words land large and rushed words stay small, and the rhythm of the voice is visible with the sound off.
+caption-timeline	registry:component	The whole transcript laid out on a scrolling time strip that slides under a fixed playhead, so every pause shows up as space between words.
+caption-teleprompter	registry:component	The whole transcript scrolls smoothly through a short window with the current line centred, past lines fading above and the next line waiting below.
+caption-knockout	registry:component	A solid plate with the words cut clean through it, each word punching out the moment it is spoken so the footage shows through the letters.
+caption-slice	registry:component	Each word arrives cut in two, the top half sliding in from the left and the bottom from the right, locking together the moment it is spoken.
+caption-cube	registry:component	Each new phrase turns into view as the next face of a 3D cube, the previous phrase rotating up and away on a horizontal hinge.
+caption-split-flap	registry:component	Every letter sits on its own flap tile and clatters through a few characters before landing the moment the word is spoken, like a station departure board.
+caption-label-maker	registry:component	Each phrase is punched letter by letter into a strip of embossing tape at the pace it is spoken, the tape feeding out as the words arrive.
+caption-drop	registry:component	Each word falls into place from above and bounces as it lands the moment it is spoken, and the whole phrase drops out of frame when the speaker pauses.
+iris-wipe	registry:component	An old-cartoon iris closes on the subject, holds a beat as a dot, then opens on the next scene.
+venetian-blinds	registry:component	The outgoing scene splits into horizontal slats that turn edge-on in a staggered ripple, revealing the next scene behind them.
+paper-tear	registry:component	A jagged rip runs down the frame, then both halves peel apart on a spring with white fibrous torn edges, revealing the scene underneath.
+pixel-sort	registry:component	The scene melts into seeded vertical streaks like glitch-art pixel sorting, then the next scene's columns fall in and snap into place.
+light-leak	registry:component	A warm analog light leak drifts in from an edge and blows the frame out to near-white at the cut, then cools off to reveal the next scene.
+orbit-lock	registry:component	Three moons ride tilted, shrinking orbits into a red core that bursts into a ring flash and springs the logo into place.
+puzzle-snap	registry:component	Geometric pieces spin in from scattered positions and magnet-snap into a mark with a spark burst, then the mark slides aside for the wordmark.
+spotlight	registry:component	A soft spotlight cone searches the dark stage, overshoots, and lands on the logo before the house lights lift.
+neon-sign	registry:component	A glass neon tube stutters alive segment by segment with a hot white core and wall glow, buzzes off once, then holds lit.
+inflate	registry:component	A deflated red sliver puffs up like a balloon toy, overshoots, squashes wide and settles into a glossy rounded mark.
+liquid-fill	registry:component	A drop falls into an outlined mark and liquid rises with a sloshing, damping surface and bubbles until the mark is solid.
+accordion-unfold	registry:component	A tight paper zigzag unfolds sideways into a flat card with the logo printed across it.
+anamorphic-flare	registry:component	A point of light grows into a cinematic anamorphic streak that sweeps the frame and reveals the logo in its wake.
+pendulum-wave	registry:component	A row of pendulums with tuned periods drifts from a straight line into waves and braids, then realigns for a seamless loop.
+flow-field	registry:component	Hundreds of particles ride a seeded noise field, leaving silky fading trails in a seamless loop.
+isometric-build	registry:component	An isometric tile grid springs up row by row into a stepped block sculpture with one accent tower, then holds.
+life-grid	registry:component	Conway's Game of Life plays out on a seeded grid, with newborn cells flashing in the accent.
+string-art	registry:component	Threads string a ring of pins times-table style while the multiplier morphs from cardioid to nephroid and beyond.
+topo-lines	registry:component	Topographic contour lines around a few seeded peaks breathe and shift in a seamless loop, one contour picked out in the accent color.
+phyllotaxis	registry:component	Seeds spiral out at the golden angle into a sunflower head, then an accent Fibonacci arm pulses outward.
+hyperspace	registry:component	A deterministic starfield stretches into radial streaks, the scene tunnels forward and a white flash at the cut reveals the next scene.
+parallax-depth	registry:component	A flat landscape built from depth layers trucks sideways with a gentle push-in, near layers sliding faster than far ones.
+dolly-zoom	registry:component	The vertigo shot: a perspective corridor with a red door stretches deeper while the subject in the center holds its exact size.
+turntable	registry:component	A product card spins on an invisible turntable through front, edge and back in real 3D, with face shading and a breathing floor shadow.
+gravity-pile	registry:component	Seeded circles, squares and triangles rain down, bounce off the floor and each other, and settle into a heap.
+cloth-reveal	registry:component	A satin sheet draped over the content is yanked from one corner, folding and fluttering as a simulated cloth before it clears the frame.
+exploded-view	registry:component	An isometric stack of slabs springs apart with leader lines and labels, holds, then clicks back together.
+tiny-planet	registry:component	A seeded flat skyline bends into a tiny planet through a polar remap, then slowly spins beside a red sun.
+impact-shake	registry:component	Heavy content slams in from above with squash, a damped camera jolt, a two-frame RGB split and dust puffs kicking out sideways.
+riso-print	registry:component	A two-ink risograph print: the accent plate slides in off-register, wobbles and settles a hair out of alignment over grainy paper.
+line-boil	registry:component	A hand-drawn outline boils like a cel animation, redrawn every few frames with a varying pen weight, then fills with color while it keeps boiling.
+blueprint	registry:component	The product wipes left to right into a technical drawing: blueprint grid, white linework, dimension lines with ticks, labels and a red callout.
+duotone-beat	registry:component	A two-ink halftone portrait swaps its ink pair on every beat, with a punch-in on the downbeat and a bar indicator.
+comic-panels	registry:component	The frame cracks into a three-panel comic page with speed lines, red halftone and a starburst, then the action panel bursts into a full-frame POW.
+long-shadow	registry:component	A flat icon casts a long shadow to the frame edge, then the light swings and the shadow sweeps around on a spring.
+synthwave	registry:component	A retro neon horizon: a scrolling perspective grid, a rising striped sun and mountain ranges that slide in.
+brick-mosaic	registry:component	Toy bricks drop in row by row from the bottom with a tiny bounce, rebuilding a pixel-art logo on a baseplate.
+x-ray-scan	registry:component	A glowing scanner bar sweeps across a device, turning the shell dark and revealing white-line internals with one part in red.
+gsh	registry:lib	Animated gradient grounds for Remotion: the free gradients.sh engine (WebGL2) with 39 presets, driven by the current frame.
+toolbar-unfurl	registry:component	A round tap button unfurls into a tool strip while captions list each tool over a glowing ribbon.
+glyph-relay	registry:component	"Building a product" hands off between lines until a giant question mark resolves into "Launching it?".
+press-warp-dive	registry:component	A button press warps and dives into a video player, landing on the next scene.
+giant-mark-backdrop	registry:component	A huge wordmark scrolls behind a floating prompt card on a warm paper ground.
+macro-tab-name	registry:component	A macro-zoomed tab chip reads "Launch Assets" as a cursor moves in and clicks.
+cta-collapse-mark	registry:component	Call-to-action content collapses into the Remocn wordmark over a glowing planet horizon.
+node-trail	registry:component	A prompt node trails dotted lines into a workflow graph: script, scenes, render, publish.
+graph-relayout	registry:component	A node graph re-lays itself out to fan one prompt into voice, music and every aspect ratio.
+letter-gate	registry:component	The camera pushes into a giant letter pair, the gap opens like a gate onto the next scene.
+device-grows-around	registry:component	A live plays counter card grows a device frame around it, with range tabs and delta stats.
+send-fountain	registry:component	A launch board dashboard fills with a video, signup bars, a metric and asset tiles.
+glow-born-card	registry:component	A glow condenses into an "Import from repository" dialog beside split headline text.
+multi-file-drop	registry:component	Files drop into a prompt box as chips, then a cursor presses send.
+rim-draw-card	registry:component	A settings card gets its rim drawn in light, revealing a brand-voice toggle and text field.
+heat-drain-reveal	registry:component	A dark launch calendar cools from heat into a dithered glow and highlights the launch day.
+tile-snake-loader	registry:component	Media tiles snake across a loader and settle into a studio landing page with a hero video card.
+photo-caret	registry:component	A three-line headline types out with a caret while product photos float around it.
+flank-roll-swap	registry:component	"Out now ... on remocn.dev" rolls its flanking words around a sunset image in the middle.
+light-burn-to-line	registry:component	Light burns the scene down to a line that opens onto "Now ship your first film.".
+hot-slab-morph	registry:component	A hot-coloured slab morphs into a prompt card under the line "or just describe it".
+noise-forge-sting	registry:component	The Remocn wordmark forges out of noise on a warm glow, tagline fading in below.
+glyph-block-decode	registry:component	Blocky glyphs decode into "Remocn" with its URL underlined beneath.
+word-burst-cards	registry:component	The Remocn wordmark holds the centre while UI cards and photos burst outward around it.
+cooling-type	registry:component	"What if your launch video could write itself?" cools in, ending on an italic word and a caret.
+focus-front-swap	registry:component	A headline pulls focus front-to-back to swap its last word to "tonight".
+macro-letter-pan	registry:component	The camera pans in macro across letters to land the phrase "Ready to launch.".
+focus-pan-text	registry:component	Blurred earlier lines stack above while focus pans down to "You're ready to launch." and a toolbar.
+card-swipe-cover	registry:component	A card swipes across and covers the frame to reveal a grid of launch-kit cards.
+caret-collapse	registry:component	The typing caret in a prompt box collapses into the next scene.
+bloom-ring	registry:component	A ring of light blooms outward from the Remocn mark and replaces the scene.
+beam-sweep	registry:component	A beam of light sweeps across and reveals the next headline over a glowing horizon.
+disc-pop	registry:component	A disc pops open from a play button into a full video player scene.
+strobe-montage	registry:component	A fast strobe montage of frames flickers between two scenes, landing on a prompt box.
+band-open	registry:component	A horizontal band opens across the frame to reveal a landscape title card.
+headline-to-line	registry:component	A headline settles and its phrase collapses toward a single line over a glowing horizon.
+word-gap-media	registry:component	A video tile slots into the gap between "Launch all" and "of this".
+caret-dolly	registry:component	A prompt box types a request while the camera dollies along the caret.
+card-push-line	registry:component	A prompt card with a slash command pushes forward as its text line types.
+phrase-list-bridge	registry:component	An inline highlight chip bridges two phrases: "Browse through ... ready-made scenes".
+word-pullback	registry:component	The camera pulls back from a big word to reveal "The cinematic toolkit for every launch".
+figure-reels	registry:component	A $400M figure announces itself between two scrolling image reels.
+figure-to-label	registry:component	A $6.4B figure resolves into its label "valuation" under the Remocn mark.
+drop-upload	registry:component	A file card drops in and fills an upload bar until a check confirms it.
+macro-click	registry:component	A site-builder UI in macro: a cursor clicks and the page headline and hero fill in.
+calendar-pick	registry:component	A month calendar picks a launch day, tagging dates with small event labels.
+button-to-card	registry:component	A button expands into a store card row with product images, prices and status.
+prompt-swell	registry:component	A prompt swells into a builder that generates a pricing page with checklist and waitlist form.
+grid-to-app	registry:component	A product grid expands into a store admin app with sidebar and product catalogue.
+leaderboard-climb	registry:component	A launch leaderboard ranks ten products and the highlighted row climbs the table.
+phone-trio	registry:component	Three phones side by side show a notification, a photo feed and a profile.
+photo-halo	registry:component	The Remocn wordmark sits next to a halo of circular photo thumbnails.
+cover-ring	registry:component	An audio-style bar meter sits above the line "They're composed" over green light.
+card-fan	registry:component	Colourful format cards fan out of a stack with a "Your top formats" caption.
+tilt-settle-list	registry:component	A tilted player card settles beside a ranked list of top scenes.
+shards-to-grid	registry:component	Shards of images snap into a media grid with a "Every frame, written in code" label.
+stat-rail	registry:component	A mint "4 minutes from install to first render" stat sits beside a headline over scenery.
+panel-split	registry:component	A portfolio page splits into stacked panels of bio, case study and reel.
+flood-sting	registry:component	A flood of blue fills the frame and the Remocn wordmark lands between two dots.
+riddle-clues	registry:component	A tiny teaser line, "Give up? Answer on the 14th.", sits low in an empty dark frame.
+coy-denial	registry:component	A huge "Don't check the site at nine." with a sheepish "(Do.)" tucked into the corner.
+peek-shut	registry:component	"Want a peek?" is cut off by a shutter: "That's all you get. The rest, Monday.".
+no-buts	registry:component	A hesitant "But..." is answered by a yellow "Go on. We'll wait.".
+in-proportion	registry:component	Small objections ("It'll look homemade") are answered by a big yellow "You'll write a component.".
+exactly	registry:component	A yellow "Exactly." lands first, then "It's just code." completes the answer.
+which-means	registry:component	A feature tag, "Live preview", leads into a "which means" explanation in teal and white.
+chore-fold	registry:component	A teal "Captions does all of that." folds the chore away, "You just talk." beneath.
+name-gloss	registry:component	Two big words, "Brand kit", each get a small gloss line and a closing teal sentence.
+price-page	registry:component	A huge teal "Free." fills the frame with "That's the whole pricing page.".
+free-as-in	registry:component	A big "Free" is glossed line by line: as in beer, speech, no seats, yours.
+the-tab	registry:component	A receipt of dotted lines prices every item at $0, totalling "one Sunday morning".
+not-yet	registry:component	A stack of "It can't ... Yet." lines, the last one brightest, each ending in an orange "Yet.".
+moves-up	registry:component	A Now/Next/Later roadmap list where the current item moves up and enlarges.
+half-built	registry:component	A sentence where unfinished verbs are outlined and fill in, tagged Summer and Later.
+what-sticks	registry:component	A column of claims dims one by one until "You own every file." is highlighted.
+tldr-on-top	registry:component	A TL;DR summary sits on top of a long body paragraph that fades off.
+factor-out	registry:component	Three short imperatives stack above a big blue "in your editor.".
+post-script	registry:component	A red card with a "Thanks for watching" line and a "P.S. The next launch film is yours.".
+rsvp	registry:component	"You're invited." with a what/when/where table ending on an RSVP install command.
+your-name-here	registry:component	"A launch film for {yourProduct}." with a swap-one-prop caption on a red card.
+verbed	registry:component	A dictionary entry for "remocn" with senses, inflections and an example sentence.
+pitch-blanks	registry:component	A fill-in-the-blank pitch where product, category and audience labels annotate each underlined phrase.
+we-call-it	registry:component	Short lines build to "We call it a" and then a big orange "video registry.".
+crunch	registry:component	A timestamped story line, "It shipped, with time to ...", fades in over a dark brown ground.
+overnight	registry:component	A dated story line, "The demo went up before the launch post did.", on a yellow ground.
+story-dip	registry:component	Timestamped story lines, "Leo's film was one render away.", drift across the frame.
+out-of-context	registry:component	"Stop making launch videos by hand." with the last words in pink on a blue ground.
+answer-first	registry:component	The question "Who made this video?" is answered by a big "A pull request.".
+double-take	registry:component	"Read that again." above an oversized pink "One person" on blue.
+turnabout	registry:component	"The video works for you." with the last word turned to an orange accent.
+run-on	registry:component	A sentence, "Or change one", trails off with a joiner and an orange dot.
+loop-break	registry:component	A loop of "Render the cut. Spot a typo." breaks into "Change one word. Done.".
+crew-of-one	registry:component	A credits roll, Written by / Directed by / Shipped by, all pointing at a big "you".
+they-are-you	registry:component	Three "You ..." lines in orange and white describe the viewer on a purple ground.
+and-you	registry:component	A list of audiences ("For the founder who...") ends on a big "and you.".
+edit-ripple	registry:component	"Change your mind, render it again." with the second line indented and ripple-coloured.
+script-cut	registry:component	"and every piece became a shot." with a tiny script line and cut ticks below.
+known-terms	registry:component	Definitions, "A scene is a component ...", build to a green "Your launch is a deploy.".
+changed-mind	registry:component	A big serif pull quote, "The only tool I use now.", with a solo-founder attribution.
+said-who	registry:component	A big serif pull quote, "Took me one evening.", with a backend-engineer attribution.
+overheard	registry:component	A question quote, "Who made our launch video?", answered by "I did. It's in the repo.".
+baton-word	registry:component	A word is handed like a baton between scenes: "Film it in code." in pink and white.
+cue-word	registry:component	A cue word triggers a slide, drop or lift cut to the next line on a pink ground.
+cut-off	registry:component	A line is cut off by a white reply card: "Or let the code cut it.".
+beta-thanks	registry:component	"Remocn is out" with a green "out", thanking the beta testers below.
+embargo-lift	registry:component	"remocn is free, open source and out today" in condensed type with a green accent.
+plain-license	registry:component	A big green "Free," then "for anyone, for anything." in condensed type.
+keep-words	registry:component	Three serif lines, "Written. Yours. On time.", each ending with a red full stop.
+whole-page	registry:component	A manifesto of six serif belief paragraphs fills a navy page in columns.
+fine-print-up	registry:component	"No account and no watermark. Ever." in a big serif with tiny fine print at the bottom.
+looks-like-this	registry:component	"Your next launch looks like this." above a product screenshot tile.
+shot-answers	registry:component	A screenshot tile slides beside "Your launch video is just another pull request.".
+up-close	registry:component	A screenshot zooms close, captioned "Up close, it's code. From here, it's your launch.".
+yes-run	registry:component	"Free?" is answered by a black "Yes." tag on bright orange.
+week-shipped	registry:component	A week-recap line, "Sunday, we rested.", in heavy type on orange.
+a-to-z	registry:component	An alphabet gag where a big "Z" and "is for zero lock-in." land on orange.
+carry-count	registry:component	A big counter reaches 13,580 with a small caption, "scenes students built in week one".
+chunk-stack	registry:component	"learn motion by making it" stacks one word per line with a yellow highlighter on "making".
+spell-out	registry:component	"remocn" spells out in big lowercase letters with "Say it once. Remember it." beneath.
+feather-settle	registry:component	"Your launch, landing softly." settles in as if falling like a feather on a taupe ground.
+churn-count	registry:component	A huge frame counter reaches 72,960 under a small blue caption on black.
+bug-dock	registry:component	"Playing on every screen you ship." with a small broadcast logo bug docking at the bottom.
+two-hit	registry:component	A two-hit headline, "Streaming now.", in white then blue, right-aligned on black.
+absorb-stack	registry:component	A centred stack of small lines, ending in a red "on top.", on a dark brown ground.
+layover	registry:component	A headline's key word cycles through a short list of stops before settling on the final word.
+nonstop	registry:component	A stops counter ticks down from three until the line resolves to the big phrase 'No stops'.
+on-approach	registry:component	'Wheels up' stays fixed while the time phrase swaps from 'in June' down to 'today.'.
+negation-drop	registry:component	Condensed caps poster where each line's key word drops in on a lime highlight block.
+weight-cut	registry:component	A large light-weight figure counts up to 6.8 KB as its strokes thin, with a small caps eyebrow.
+hook-uncurl	registry:component	Stacked condensed caps lines uncurl into place, ending on 'Just make the video.'.
+diminuendo	registry:component	Huge counter climbs to 860,000 while each trailing digit group fades quieter than the last.
+core-sum	registry:component	A monospace figure sums up to 2,097,152 beside a divider and a small caption.
+cool-down	registry:component	A short statement, 'Runs cool.', settles in large over a faint grid with a mono caption.
+idea-set	registry:component	Two ruled lines set like a ledger, the second in an accent color: 'Napkin sketch. Keynote opener.'.
+row-count	registry:component	A large number rolls up across stacked ruled rows, ending 27,300,000 with a small label.
+spine-turn	registry:component	Vertical titles turn like book spines, handing off to a large accent 'Wrap-up'.
+packed-count	registry:component	A big blue counter reaches 41,900 with digits packing tight, caption above.
+less-more	registry:component	'Less explaining.' dims while 'More showing.' lands in bright blue below it.
+times-turn	registry:component	A multiplication sign flips on an orange panel next to a large 3 with a caption.
+stripe-count	registry:component	A huge 184 counts up on an orange band with a dark bold number and a caption above.
+window-trail	registry:component	An orange window sweeps over 'Old look.' and leaves 'New look, same product.' behind it.
+fuchidori-count	registry:component	A sticker-style counter whose digits gain stacked red outline borders, landing on 4,096.
+ruby-press	registry:component	A word is pressed out and swapped from a list: 'Subtitles for every market in one render.'.
+tategaki-turn	registry:component	Vertical Japanese-style text turns upright into a horizontal line, 'Read it both ways.'.
+pitch-over	registry:component	A large number counts to 7,200 with a ruler of ticks and a marker sliding beneath it.
+hot-stage	registry:component	A short line, 'Clear the tower.', beside a faint mono mission log of timed stage events.
+first-light	registry:component	The remocn wordmark is swept by a band of light along a baseline, with a tagline below.
+flash-count	registry:component	A counter lands on 3,600 with a camera-flash pop, an exposure eyebrow in the corner.
+pull-in	registry:component	'Now in' stays put while spaced-out place words pull into view, such as vertical, 4K, your codebase.
+gear-shift	registry:component	A big 42 shifts up through numbered gear steps on a teal panel with a caption.
+slide-doors	registry:component	Two panels slide apart like doors to reveal 'Arriving in your repo.' with an accent word.
+lean-count	registry:component	A heavy italic figure leans into place as it counts up to 3.2 followed by a red cross.
+shed-weight	registry:component	'Sharp at any size.' repeats at growing sizes, weight adjusting per size, with pt labels.
+serif-rise	registry:component	A large serif line rises into place, 'From rough cut to final cut.', end phrase in red.
+module-count	registry:component	A pixel-block number snaps to 48 on a gridded teal ground with a short caption.
+roman-edition	registry:component	A giant Roman numeral XIV sits on a yellow band under a Launch Week edition header.
+single-stroke	registry:component	A giant 27 drawn in single strokes sits beside a coral 'Mar' panel and a demo-day line.
+slim-count	registry:component	A slim outlined zero counts down beside a condensed line, 'Keyframes left to set by hand'.
+squeeze-out	registry:component	Condensed text squeezes out of the frame line by line, ending 'Freshly pressed frames.'.
+edge-fit	registry:component	A single huge cream word, 'recaps', fills the frame edge to edge with a caption and logo.
+smash-count	registry:component	A giant red 64 smash-cuts up from zero beside a small caption.
+sequel-numeral	registry:component	The remocn wordmark opens beside a giant red numeral 2 with 'Part two. Out now.'.
+menu-pick	registry:component	A choose-your-launch menu dims two options and highlights the third on a red bar.
+press-stat	registry:component	A mono caption presses out and a huge green 73% lands beside 'Edit time down'.
+unmask-line	registry:component	A monospace line is unmasked letter by letter, 'Out of stealth.', the last word in green.
+point-hop	registry:component	A decimal figure 34.2 with a pink point that hops between digits, then a unit like microseconds.
+mono-settle	registry:component	Two lines set in monospace settle into proportional type: 'From your editor to the edit.'.
+uncomment-line	registry:component	Three lines are uncommented one by one in code style: 'Fork the scenes. Change anything. Own the cut.'.
+enhance-count	registry:component	A blurred line sharpens in place, 'Draft it fast. Finish it sharp.', the last word accented.
+mono-voice	registry:component	Three stacked lines shift voice mid-line, ending in a large accent 'delivery.'.
+beat-count	registry:component	A big thin numeral counts to 64 in steps locked to a BPM, with a small caption.
+magnitude-push	registry:component	A huge 1000x pushes in with a blue gradient and a caption, '...fewer keyframes to set by hand'.
+prompt-restyle	registry:component	A headline is restyled by prompt instructions, ending in a serif italic gradient 'you own'.
+block-swap	registry:component	A block overwrites each line with the next, ending 'Render the launch.' on a gradient pill.
+rewrite-bars	registry:component	Bars sweep over a headline to rewrite it, 'Your launch video, rendered from code.'.
+long-vowel	registry:component	A serif word stretches one vowel, 'Waaaaaay', in a warm gradient with an italic caption.
+compact-stat	registry:component	A big 1.2M with a blue-gradient suffix sits above a small caption on a dark ground.
+plus-open	registry:component	A plus sign opens into the next statement on a soft aurora ground, 'Here's everything new.'.
+res-climb	registry:component	A glowing number climbs in resolution-like steps to 200+ with a small caption.
+filler-cut	registry:component	A transcript has its filler words cut, leaving a clean line, 'Ship your launch video today.'.
+stem-stretch	registry:component	The stems of '4 hours' stretch into vertical stripes with a gradient glow, small caption below.
+pulse-line	registry:component	A heartbeat-style pulse runs through 'Every frame has a pulse.' with the last word in teal.
+lumen-count	registry:component	A glowing 200 counts up with a soft floor reflection and a caption beneath.
+width-lock	registry:component	A condensed line stays width-locked while a word swaps, 'Ship the launch video by tonight.'.
+tall-count	registry:component	A tall condensed orange-gradient +240% counts up beside a three-line caption.
+pinned-word	registry:component	A serif italic word is pinned in a sentence while the rest changes, 'Own every video frame.'.
+zero-stretch	registry:component	The zero in '200' stretches into a glossy pill that holds the word 'components'.
+wake-wipe	registry:component	A wake-like wipe reveals 'Ship the launch video today.' with a gradient accent word.
+comet-headline	registry:component	A headline and subhead arrive while a comet streaks arcs behind it, 'Every launch beat, already in orbit.'.
+indent-steps	registry:component	Three lines step in with growing indents and line numbers like code: 'Write it in React...'.
+point-expand	registry:component	Short statements land one at a time, ending 'Copy, paste, render.' with a pulsing accent period.
+layout-swap	registry:component	Headlines swap by shifting layout, ending 'Animations, transitions and backgrounds, ready to install.'.
+acronym-expand	registry:component	An acronym expands letter by letter into 'Model Context Protocol' with an eyebrow and subhead.
+diff-swap	registry:component	A before line is diffed into the after line, ending 'Install the scene. Edit the props.'.
+heat-trace	registry:component	The remocn wordmark is traced in a warm-to-cool gradient heat line, with a tagline beneath.
+thin-slab	registry:component	A big '1 day' contrasted with a thin progress slab labeled 14x faster than by hand.
+stat-inline	registry:component	A key number inside a sentence is highlighted: 'Builders shipped 12,480 launch videos this year.'.
+launch-days	registry:component	Vertical day tabs expand one into a big card, '03 Templates', under a Launch Week header.
+cut-stat	registry:component	A blue bar graph wipes upward beside a big minus 44% caption, 'less time to a finished cut'.
+slash-wipe	registry:component	A gradient slash wipes across and reveals a large title, '/transitions', with a one-line sub.
+light-signature	registry:component	A red horizontal light streak flares as the remocn wordmark appears under 'The all-new'.
+studio-reflection	registry:component	A chrome-gradient 250+ appears with studio-style reflection and a small caption.
+flick-swap	registry:component	A headline flicks into place with a gradient second line, 'Grounds that never sit still.'.
+introducing	registry:component	'Introducing' settles then lifts into an eyebrow as the remocn wordmark lands with a tagline.
+feature-headline	registry:component	A tag pill opens from the left, then a headline rises: 'Captions that move with every word.'.
+before-after	registry:component	A divider sweeps across a photo to reveal the graded version of an ungraded still.
+feature-trio	registry:component	Three feature words, 'Fast. Composable. Open source.', rise from masks with progress ticks and notes.
+magnet-letters	registry:component	A wrong word is repelled by magnet and the right word drops in: 'Launch videos, in code.'.
+ruler-align	registry:component	A ruler slides under a text line and straightens its letters onto the edge: 'Made to measure.'.
+scissors-cut	registry:component	Scissors cut a word out of a line and another slides into the gap: 'Launch today.'.
+tittle-drop	registry:component	Dots of the i and j drop in last onto 'Ship it in minutes.' on a light ground.
+cursor-frame	registry:component	A selection frame with handles and a size badge is dragged around a two-line headline.
+caret-letter	registry:component	A blinking caret types a word and turns into its letter l: 'launch'.
+point-intro	registry:component	A headline is written word by word and a colored point lands after it: 'Introducing remocn 2.0.'.
+grid-cell	registry:component	A grid cell lights up and 'Introducing remocn 2.0' is typed into it with a mono label.
+spotlight-text	registry:component	A spotlight travels across a dark headline, 'Launch videos, in code.', with a mono eyebrow.
+border-beam	registry:component	A beam laps the border of a dark card, then reveals 'remocn 2.0' with a logo and description.
+walkout-name	registry:component	A fighter-style name stack, 'The Launch Kid', with a light slash, record and a serif nickname.
+ko-count	registry:component	A knockout count ends in a full-frame gradient slam, 'KNOCKOUT', with a serif subline.
+play-of-the-game	registry:component	A 'Play of the Game' banner slices in over the remocn logo with a role label and stat.
+t-minus	registry:component	A mission clock ticks T-minus with rolling characters, then slams 'LIFTOFF' over a sunrise glow.
+max-q	registry:component	Speed and altitude figures climb together beside a rising trajectory curve.
+landing-confirmed	registry:component	A descent counts down then a big gradient 'SHIPPED.' lands over a serif 'Nailed the landing.'.
+drop-timer	registry:component	A countdown to a drop ends in a huge gradient 'LIVE NOW' with a URL and logo.
+sold-out	registry:component	A stock counter races to zero, then a tilted chrome-gradient 'SOLD OUT' band slams across.
+got-em	registry:component	A suspense line resolves into an exploded 'GOT 'EM' over a gradient sunburst.
+ipo-open	registry:component	A huge ticker symbol RMCN opens over an IPO price printing $42.60 with a percent-up pill.
+candle-rally	registry:component	Candlesticks rally past a prior high as 'ALL-TIME HIGH' lands beside a price tag.
+chevron-run	registry:component	A giant gradient chevron frames a big +312% with a serif caption underneath.
+high-score	registry:component	A pixel arcade table inserts a new top entry, 'NEW HIGH SCORE', above four lower scores.
+boss-bar	registry:component	A boss HP bar is drained by hits, then 'DEFEATED' slams in beneath 'The old workflow'.
+achievement-pop	registry:component	Stacked achievement toasts unlock one by one, the last a rare gradient-filled card.
+kill-feed	registry:component	A kill-feed of eliminations builds to a big gradient 'PENTA SHIP' banner.
+mvp-card	registry:component	A player card slams open with logo and counting stats beside a giant gradient 'MVP'.
+bracket-win	registry:component	A tournament bracket resolves match by match until remocn is crowned 'CHAMPION'.
+timing-tower	registry:component	A racing timing tower reorders until the hero car sits at a big P1 with a gap time.
+shot-clock	registry:component	A shot clock counts down to 0.0 in red, then 'SHIPPED' lands 'at the buzzer'.
+speed-trap	registry:component	A speed readout locks on 348 km/h over a segmented bar with last year's marker and delta.
+crash-zoom	registry:component	A calm serif tease crash-zooms into a huge gradient '1 DAY.' with speed lines.
+pov-setup	registry:component	A 'POV:' setup line slides in word by word, then a serif italic punchline lands.
+speedrun-timer	registry:component	A speedrun split table fills row by row and ends on a gold 'WORLD RECORD' time.
+round-slam	registry:component	'ROUND 1' slams in, then 'SHIP!' punches over a red slashed band.
+level-up	registry:component	'LEVEL UP' ticks from one level to the next, 42, with an XP bar and a stat chip.
+combo-counter	registry:component	A gradient hit counter climbs to '12 HIT COMBO' with rating words like 'PERFECT'.
+hook-punch	registry:component	A two-beat hook stops the scroll, then a gradient payoff lands: 'This video took 1 day.'.
+milestone-roll	registry:component	A counter races through milestones to a 1,000,000 poster over a gradient ground.
+duet-split	registry:component	A split screen contrasts a slow grey side with a crisp gradient side: '1 day' versus '$0'.
+intelligence-glow	registry:component	An AI-style answer types under a question while a soft glow breathes along an underline.
+ghost-complete	registry:component	Grey ghost suggestions autocomplete a sentence, each accepted with a Tab keypress.
+query-cascade	registry:component	Search queries rush past until the hero query lands and its answer line resolves.
+liquid-word	registry:component	A word melts into a gradient pool, then a new word rises out of it.
+oval-type	registry:component	Each word rides inside its own glossy gradient capsule, finishing as a three-capsule poster.
+live-ticker	registry:component	A big comma-separated counter rolls its digits up like a live ticker with a feed above.
+ticker-tape	registry:component	A stock-style ticker symbol with price and green percent change over a scrolling tape.
+price-slate	registry:component	A price reel spins to land on $0 with the old $29 struck through.
+score-bug	registry:component	A broadcast score bug counts a 2-0 full-time result between remocn and the old way.
+versus-split	registry:component	A diagonal split frames remocn against the old way with stat rows for time, cost and rounds.
+replay-wipe	registry:component	Broadcast-style replay wipes cut between two shots under a LIVE frame.
+bass-drop	registry:component	A trailer build-up breathes in, then drops into the big gradient logo with a tracked tagline.
+escalate-cards	registry:component	Cards flash one word each, accelerating until the last word fills the frame over a date.
+flip-sting	registry:component	The logo flips into place with a small tracked line settling under it.
+lights-out	registry:component	Five lights go out and a heavy italic headline slams in, with a blue period.
+italic-speed	registry:component	A slanted caps word rides in on speed strips with a serif italic subtitle under an underline.
+split-flash	registry:component	A lap-time clock freezes on its final value, flashing a purple bar and a minus delta.
+dynamic-letter	registry:component	The wordmark appears while one letter morphs through shapes before settling as the final O.
+snap-click	registry:component	The wordmark snaps together at a seam with a click, settling over a subtle caption.
+scrub-reveal	registry:component	A sentence scrubs into view while one highlighted phrase switches to editorial italic gradient.
+aspect-slit	registry:component	A film-title card opens through a slit, with a serif hero line and a small caption.
+parallax-lockup	registry:component	A three-line headline locks up with parallax, the last line in a gradient.
+deadpan-box	registry:component	A flat, deadpan quote in a blue box with a small attribution line.
+stripe-mask	registry:component	Slanted stripes mask a two-sentence bold headline into view.
+full-bleed-type	registry:component	Huge condensed caps words slam in one at a time, the last lit by a sunrise gradient.
+rep-stack	registry:component	One caps word is repeated in a stack of outlines and fills, with a blue accent period.
+title-converge	registry:component	Each letter drifts in on its own path and converges into the logo between two rules.
+macro-pan	registry:component	A serif headline is revealed by a close-up pan across its glyphs, ending on a gradient.
+split-match	registry:component	Split-flap reels lock onto each word in turn, the last one becoming the big logo.
+bounce-logo	registry:component	The wordmark bounces around the frame like an old DVD logo until it hits the corner.
+glyph-matrix	registry:component	A round LED dot matrix counts 3-2-1, then its dots hop into the R mark and the logo.
+ndot-resolve	registry:component	A headline scans in as a dot-matrix face, then refreshes letter by letter into solid type.
+shape-morph-o	registry:component	A shape morphs into the O of the wordmark beside the R mark.
+axis-flex	registry:component	A gradient word flexes its width and weight like an elastic variable font.
+blink-cut	registry:component	Words blink in a fixed rhythm before cutting to the logo and a one-line tagline.
+word-acts	registry:component	Short acts of one word each, with changing styles, end on a gradient word.
+depth-headline	registry:component	A huge serif headline sits behind a gradient sphere that slides through it for depth.
+speed-ramp-word	registry:component	Time slows on the key word as it warms to a gradient, with a timecode HUD.
+pass-swap	registry:component	An object passes across the frame and each pass swaps the headline to the next one.
+photo-fill-type	registry:component	A word cut out of the stage reveals a generated mountain landscape and a caption.
+bracket-index	registry:component	Indexed bracket labels step through words before the brackets close around the product name.
+select-replace	registry:component	A text selection highlights a phrase and is replaced by new styled words.
+wrapped-squash	registry:component	Each caps line squashes to fill its own coloured block, stacking into a poster.
+rubberband-word	registry:component	A cursor grabs a word by its last letter, stretches it and snaps it into a new word.
+story-text	registry:component	Story-style text types in word by word on rounded gradient highlight bubbles.
+anagram-shuffle	registry:component	Letters of one word slide into new positions to spell its anagram.
+word-ladder	registry:component	A word changes a letter or two per rung, climbing a ladder to the last word.
+hidden-word	registry:component	A word is found hidden inside a sentence and lifted out as a large italic title.
+column-reflow	registry:component	A justified paragraph reflows its column width, redistributing lines with even word spacing.
+word-insert	registry:component	A sentence edits itself, opening a gap and inserting a new word with a gradient.
+typo-fix	registry:component	A misspelled word is caught and corrected in place inside a short line.
+font-cycle	registry:component	One word cycles through several typefaces and settles in its final face.
+case-flip	registry:component	A headline flips letter by letter from lower to upper and back to its final casing.
+path-text	registry:component	Text starts along a loose path then straightens into a clean line with an italic tail.
+ellipsis-resolve	registry:component	Three dots pulse and resolve into a gradient word and a closing period.
+letter-relay	registry:component	Letters hop in sequence, each taking off as the previous one lands, to spell the wordmark.
+stack-letters	registry:component	Letters tumble and stack into place to spell a caps word over a warm gradient.
+weight-wave	registry:component	A wave of font weight travels across a line of text and settles on a highlighted word.
+kerning-snap	registry:component	Loose letters snap to correct kerning one by one in a gradient serif word.
+baseline-drop	registry:component	Words drop onto the baseline in a stagger, with a gradient streak beneath.
+scan-reveal	registry:component	A scan line reveals a headline over an underline with a small subtitle below.
+beam-split	registry:component	A light beam splits a bold headline and a serif italic phrase appears in the gap.
+strobe-words	registry:component	Big words strobe in at a set rhythm over a dark horizon glow, ending on the logo.
+torn-edge	registry:component	A torn paper sheet rips away to reveal a bold headline printed on the gradient stage.
+squircle-wave	registry:component	A wave of squircle cells sweeps across a dot grid and leaves the R mark behind.
+ring-burst	registry:component	A glowing ring bursts outward from a point and reveals the next scene.
+band-shift	registry:component	Bright colour bands shift across the frame in a stagger to swap one scene for the next.
+tile-wave	registry:component	A wave of tiles flips across the frame, swapping headline for scene on a stage.
+glass-capsule	registry:component	A glass capsule slides over the focus word of a two-line headline, magnifying it in italic.
+dot-type	registry:component	Words are drawn from a field of round dots in a gradient, the last one in accent.
+flock-form	registry:component	A flock of birds flies in, forms an arrow, then settles into the R mark.
+ring-align	registry:component	Concentric dotted rings rotate until their slots align and reveal a word in the channel.
+word-stack	registry:component	Caps words stack in a tight poster, the last one swapped for a serif gradient italic.
+split-word	registry:component	A huge word splits open and a second word slides into the gap with a gradient band.
+counter-reveal	registry:component	A huge front word reveals through the counters of its letters on a blue gradient.
+slit-scan	registry:component	A word is slit-scanned into view through fluted slices, with a speed stat in the caption.
+moire-reveal	registry:component	A big 10x resolves out of a moire line pattern with a small pill caption.
+thread-weave	registry:component	A number is woven thread by thread on a loom of cream cells in blue and orange.
+fourier-sum	registry:component	Sine harmonics add up one by one into a square wave under a serif caption.
+cell-divide	registry:component	A grid of dots doubles by cell division up to a count of 64.
+hex-fill	registry:component	A hexagonal grid fills with gradient cells up to an 86% reading.
+log-rescale	registry:component	A bar chart rescales to a log axis so the final 2.4M bar stands out.
+off-the-charts	registry:component	Quarterly bars climb until the last one breaks its axis and overshoots the target at 260%.
+shape-pack	registry:component	Tiles pack together into a poster grid, one block locking a 3.2x stat.
+pattern-tile	registry:component	A quarter-disc tile is rotated, mirrored and translated into a wall of 72 tiles.
+line-cascade	registry:component	A huge 240 is drawn from cascading gradient lines with a caption below.
+hatch-shade	registry:component	A serif number is shaded in with engraving-style hatch lines on a copper plate.
+path-search	registry:component	A pathfinding search floods a grid and traces the route from start to goal.
+transit-lines	registry:component	Metro-map lines converge on a hub station that resolves into the logo as the next stop.
+slope-chart	registry:component	A slope chart draws before/after lines, the hero line rising to a 6.8x stat.
+ridgeline	registry:component	Stacked ridgeline distributions per year, the latest one lit in gradient with a 2.6x stat.
+beeswarm	registry:component	Two dot swarms, before and after, settle on an axis showing 3.4 versus 10.6.
+chart-morph	registry:component	A line chart with an area fill morphs between points up to a 46k value.
+dumbbell-shift	registry:component	Dumbbell rows slide their before and after dots apart, with a +16 summary.
+stacked-shift	registry:component	A stacked share bar shifts over the years until the logo series reaches 52%.
+tally-marks	registry:component	Hand-drawn tally marks fill rows until they resolve into the 1,240 count.
+abacus-count	registry:component	Abacus beads slide along their rods to count up to 48,216.
+fraction-split	registry:component	A row of eight boxes shows one filled, matching the headline "1/8 the time".
+balance-beam	registry:component	A seesaw tips as one remocn block outweighs a pile of hours, tools and revisions.
+domino-run	registry:component	Dominoes fall in a chain, growing larger until a 10x stat is set off.
+spring-bars	registry:component	Bars spring up with overshoot, one gradient bar highlighted under a 3.4x stat.
+dot-sort	registry:component	Dots sort into rows by group, the logo row largest at 41%.
+flow-arrow	registry:component	A dotted gradient arrow zigzags upward beside a 3x growth stat.
+dot-map	registry:component	A dotted world map lights up city by city, ending on 142 countries.
+sankey-flow	registry:component	Flows from several sources merge into one target block that reads 12.4k.
+branch-tree	registry:component	A tree branches from one component into many leaves, ending on 48 variants.
+chord-ring	registry:component	Chords link a ring of integration names around a glowing center that reads "Connects to everything".
+waterfall-chart	registry:component	A revenue waterfall steps through gains and losses into a gradient total of $84k MRR.
+galton-stack	registry:component	Dots fall through a Galton board into a bell curve, marked at 95%.
+bubble-pack	registry:component	Packed bubbles for categories grow around one big gradient bubble reading 420.
+treemap-split	registry:component	A treemap splits into category tiles, the biggest tile in gradient with a 38% label.
+venn-merge	registry:component	Two circles labelled Design and Code overlap, and the lens fills with the logo.
+fluted-glass	registry:component	Fluted glass refracts a gradient orb and its headline, clearing as it comes into focus.
+frosted-clear	registry:component	A frosted glass card clears to show a large 10x stat with a kicker.
+embossed-mark	registry:component	The R mark and wordmark are debossed into a brushed grey surface as it lights up.
+halftone-cut	registry:component	A halftone dot pattern cuts one headline into the next on a warm gradient.
+column-slide	registry:component	Vertical columns slide in a stagger to swap one headline for another.
+ring-cut	registry:component	A circular cut expands from a chosen origin to swap one scene for the next.
+quadtree-mark	registry:component	The R mark is built from subdividing pixel squares that refine into a sharp logo.
+raster-paint	registry:component	A pixelated 10x is painted tile by tile in warm-to-blue colours.
+pixel-bars	registry:component	LED-style pixel bars climb, the last column lighting orange and blue to +64%.
+bracket-focus	registry:component	Camera-viewfinder brackets focus in on a 1.8s render-time value over a dotted grid.
+crosshair-lock	registry:component	A crosshair locks onto the peak of a dot plot and calls out 2.4k per minute.
+measure-dim	registry:component	A gradient bar is measured by dimension lines as 184 fps overtakes 60 fps.
+three-steps	registry:component	Three large gradient numerals light along a connecting line: Install, Compose, Render.
+number-split	registry:component	A big 300+ splits down a bracket into four category counts on colored bars.
+radial-bars	registry:component	A radial bar dial sweeps up to a peak while 2.4M renders per hour counts in the center.
+radar-compare	registry:component	A radar polygon for Remocn grows over a competitor outline next to the name and tagline.
+concentric-scale	registry:component	Concentric dotted discs scale from 1 to 1,000 while 100,000 creators lands beside the glowing last disc.
+changelog-scroll	registry:component	A changelog list scrolls and one row enlarges into a highlighted headline entry.
+waveform-title	registry:component	A headline rises over an aurora waveform line that settles into an underline beneath it.
+line-relief	registry:component	Huge LAUNCH lettering is relief-ruled by stacked horizontal lines over a dusk gradient.
+sparkline-thread	registry:component	A glowing sparkline climbs to a point while +212% counts up beside it.
+area-compare	registry:component	Two discs compare bundle sizes while 14x smaller settles in big type.
+rank-climb	registry:component	A rank list reorders until the product reaches #1 on Product Hunt.
+time-breakdown	registry:component	A segmented time bar shrinks while 56% less time per video counts up.
+index-list	registry:component	A numbered feature index where hairline rows highlight one by one with an arrow.
+grid-snap-poster	registry:component	A giant gradient 3.0 snaps onto a grid poster with a headline and caption.
+spec-sheet	registry:component	A tech spec table with hairline rows reveals values like 4K, 60 fps and 1 command.
+toggle-on	registry:component	A large switch flips on and lights the stage as the Auto-captions label turns On.
+rotary-dial	registry:component	A knurled dial turns to 10 while its arc heats up and 10x render speed counts up.
+uptime-strip	registry:component	A strip of ticks fills in green while 99.99% uptime types out beside an italic word.
+quadrant-plot	registry:component	Competitors scatter on a quadrant plot and the Remocn marker lands in the best corner.
+streamgraph	registry:component	Flowing stacked layers draw across the frame and settle into a 48% share.
+clock-sweep	registry:component	A clock hand sweeps a glowing wedge as the line From idea to video in 4 minutes appears.
+ruler-scrub	registry:component	A ruler scrubs past ticks until the year 2026 lands in a gradient numeral.
+timer-duel	registry:component	Two stopwatch timers run side by side, the faster one ending on 38x faster.
+contribution-heatmap	registry:component	A pixel heatmap fills in under a counter rolling up to 12,480 renders.
+distribution-shift	registry:component	A latency distribution curve collapses left while 120ms and -86% appear.
+share-donut	registry:component	A gradient donut sweeps around to 38% with competitor shares labeled outside.
+unit-grid	registry:component	A 10x10 dot grid lights up 33 dots next to a 33 / 100 stat line.
+led-ticker	registry:component	REMOCN IS LIVE scrolls on a retro LED dot-matrix with a gradient on the last word.
+ripple-mark	registry:component	Dots ripple across the frame and assemble the Remocn logo.
+poster-crop	registry:component	A poster headline crops in tight, line by line, over a ruled blue ground.
+collab-lockup	registry:component	The Remocn logo and a partner logo join with an x under a glowing arc and caption.
+tagline-justify	registry:component	A tagline sets itself into a justified column with an italic gradient word.
+shape-cut	registry:component	A circle, square or pill grows from the text and cuts to the next scene with the logo.
+hairline-open	registry:component	A hairline of light opens like a slit onto the next serif statement.
+diagonal-split	registry:component	A diagonal seam slides one scene away to reveal the next with a warm band.
+slit-reveal	registry:component	A point of light draws a hairline that opens onto a product scene, with a glow ring below.
+wireframe-to-final	registry:component	A gray wireframe dashboard resolves into the finished product UI.
+dot-field-morph	registry:component	A drifting field of dots swirls into icon shapes, then gathers into the logo.
+feature-chips-flow	registry:component	Rows of feature pills stream by, then snap into a cluster around the logo.
+version-hero	registry:component	A chrome 2.0 version numeral rises inside a glowing ring with Now available beneath.
+benchmark-race	registry:component	Lanes race on a shared clock and Remocn finishes first, shown as 12x faster.
+dot-globe	registry:component	A dotted globe spins up while Live in 142 countries counts in beside it.
+waitlist-swarm	registry:component	Cursors and avatar dots swarm to form an R while the waitlist count rolls up.
+signal-resolve	registry:component	Noisy scope traces resolve to a clean line and the logo with Less noise. More signal.
+keycap-press	registry:component	Two 3D keycaps press Cmd and K under the line Everything, one shortcut away.
+launch-date	registry:component	A calendar month draws itself, days sweep on and the launch date glows in a ring.
+light-trail-write	registry:component	A point of light writes the Remocn wordmark path with a cooling trail.
+color-bars	registry:component	Slanted fluted color bars whip across the frame and swap the outgoing shot for the incoming one.
+grid-montage	registry:component	One shot splits into a 2x2 then a 3x3 montage, cutting on the beat.
+stat-sequence	registry:component	Three large stats count up in a row: 10,000+, 99.9% and 4.9.
+quote-hero	registry:component	A big pull quote with an underlined italic phrase and a named founder attribution.
+activity-rings	registry:component	Concentric activity rings lap their goal while three metrics count up beside them.
+glass-lens	registry:component	A glass lens drop magnifies a headline word, glides to a clip and flattens into a CTA pill.
+pill-morph	registry:component	A logo pill opens into a product card, splits into feature pills and becomes an app tile.
+layered-cutout	registry:component	The camera dollies through layered cut sheets to land on a framed Remocn logo.
+neural-pulse	registry:component	A neural network fires a prompt through its nodes and resolves into the Remocn logo.
+bokeh-title	registry:component	A serif headline sharpens out of drifting bokeh lights.
+block-city	registry:component	A 3D grid of blocks rises like a city skyline while +340% renders counts up.
+flash-sweep	registry:component	A tilted band of light sweeps across the frame and swaps one shot for the next.
+logo-construct	registry:component	A blueprint grid draws the logo construction lines and the wordmark inks in.
+ink-bloom	registry:component	Ink blooms across the page and settles into the Remocn logo.
+gravity-grid	registry:component	A grid bends into a gravity well and the logo lands at its bottom.
+number-mosaic	registry:component	A field of square pixels organizes into the number 10,000 with a caption below.
+growth-line	registry:component	An exponential growth curve draws through milestones to a 100k endpoint.
+countdown	registry:component	A monumental countdown numeral inside a ring resolves into a Live lockup.
+paper-plane	registry:component	A dotted flight path loops past three stops and lands on the Remocn wordmark.
+chaos-to-order	registry:component	Scattered windows, notes and toasts drop in, then snap into an organized issue tracker.
+notification-avalanche	registry:component	Notifications pile onto a lock screen, group into a stack, then clear to All caught up.
+phone-scroll	registry:component	A phone app screen flicks through stops while a headline sits beside it.
+screenshot-tour	registry:component	The camera tours a product screenshot, zooming in on regions of an issue tracker.
+ui-callout	registry:component	Callout cards route to targets on a product screen with connecting leader lines.
+theme-flip	registry:component	A product UI flips between dark and light themes with a cursor trigger.
+testimonial-stack	registry:component	A social post card with a highlighted line stacks in with other testimonials.
+upvote-burst	registry:component	A launch leaderboard climbs and a #1 Product of the Day badge stamps in.
+bento-build	registry:component	A bento grid of mini feature cards builds up and spotlights tiles in turn.
+pricing-reveal	registry:component	A pricing table highlights the Pro plan and strikes the old price for the new one.
+url-bar-cta	registry:component	A browser window with a landing page where the cursor clicks the Get started button.
+table-filter	registry:component	A CRM table filters and selects rows, then a bulk-action bar slides up.
+flow-builder	registry:component	A workflow canvas connects nodes, branches by plan and publishes with a toast.
+multiplayer-cursors	registry:component	Collaborator cursors drop stickies, select cards and comment on a shared board.
+channel-reactions	registry:component	A team chat channel where a launch message collects emoji reactions and replies.
+deploy-pipeline	registry:component	A deployment page runs a build, streams logs and flips to Ready.
+live-dashboard	registry:component	A payments dashboard animates its stats, chart and recent activity feed.
+file-dropzone	registry:component	Files drop into a knowledge base list and an upload toast confirms.
+calendar-booking	registry:component	A cursor picks a time slot and a meeting-scheduled confirmation appears.
+ai-image-grid	registry:component	An AI image generator fills a result with a generated render and Download button.
+device-morph	registry:component	A design canvas switches a frame between desktop, tablet and phone layouts.
+pr-merge	registry:component	A pull request is approved and merged, then its branch is deleted.
+status-page	registry:component	A status page with uptime strips on which the cursor hovers an incident bar.
+video-call	registry:component	A video call shares a dashboard while participants send floating emoji reactions.
+invite-team	registry:component	An invite field types emails, sends invites and a toast confirms in a project list.
+timeline-editor	registry:component	A video editor with a timeline, inspector and export progress panel.
+ride-tracking	registry:component	A phone map shows a driver arriving with a trip card sliding up.
+mobile-paywall	registry:component	A phone paywall selects a plan and shows a Welcome to Pro confirmation.
+sheet-formula	registry:component	A spreadsheet formula fills a column and drops a bar chart on top.
+whats-new-modal	registry:component	A product dashboard dims behind a What is new modal with a CTA.
+money-send	registry:component	A phone payment screen confirms Sent to Maya with a receipt.
+stock-scrub	registry:component	A phone stock page scrubs its price chart then opens a buy sheet.
+card-create	registry:component	A phone app issues a yellow debit card and flips through color options.
+reels-feed	registry:component	A vertical reels feed with a double-tap heart over a launch story frame.
+swipe-deck	registry:component	A swipe card deck lands an Its a match screen with an install prompt.
+streak-reward	registry:component	A learning app shows Lesson complete with stat badges and a Continue button.
+rating-laurel	registry:component	A gold laurel wreath frames a 4.96 rating above scrolling review cards.
+ai-answer-sources	registry:component	An AI answer streams in with inline citations and source chips below.
+now-playing	registry:component	A music player with lyrics highlights a line on a colored gradient background.
+year-in-review	registry:component	A bold story card with 2026 stats is presented with a Share this story button.
+video-watch-page	registry:component	A video watch page with a player, related list and comments.
+voice-agent	registry:component	A voice agent call transcript streams, handles an interruption and books a table.
+prompt-to-app	registry:component	A prompt types into a chat and a site preview builds as files are written.
+browser-extension	registry:component	A browser extension highlights article text and saves a summary to a list.
+app-store-listing	registry:component	A phone app store listing with ratings and screenshot carousel gets an Open button.
+live-activity	registry:component	A lock-screen live activity shows a render progress bar and remaining time.
+home-widget	registry:component	A home screen widget is added and shows a weekly renders chart above app icons.
+cart-add	registry:component	A shop page picks a color and size, then a cart drawer slides in with Checkout.
+coupon-apply	registry:component	A checkout order summary rejects a coupon, accepts another and the total drops.
+invoice-paid	registry:component	An invoice gets stamped PAID while a payout notification arrives.
+roadmap-timeline	registry:component	A project roadmap timeline drags bars and shows a reschedule toast.
+analytics-funnel	registry:component	An activation funnel chart steps down while a tooltip shows breakdowns.
+world-signups	registry:component	A dotted world map pings signup locations next to a rolling signup counter and live feed.
+social-scheduler	registry:component	A weekly post queue where a post is scheduled and a toast confirms.
+feature-flag-rollout	registry:component	A feature flag rolls out to 100% while error rate guardrails stay green.
+audit-core	registry:lib	Shared kit behind the design-review components: redline rulers, issue boxes, radius arcs, token tags, layout guides, the scan band and a demo dashboard to measure.
+redline-measure	registry:component	Spacing and size redlines draw over a UI one by one: ticks snap in, the line grows from its middle and the value pops on.
+audit-boxes	registry:component	Off-spec elements of a UI get traced with red boxes, each with the fix it needs, while an issue counter ticks up.
+scan-fix	registry:component	A scan band sweeps down a screen: below it the old build with red redlines, above it the fixed build with blue ones, and the version chip flips.
+token-tags	registry:component	The rest of the UI washes out and leader lines run from elements to dark chips naming the design tokens they use.
+layout-guides	registry:component	Dashed column guides drop over a grid, one column fills and gets a label, a gutter is measured and a now line slides across.
+design-audit	registry:component	A full design review in one scene: redlines and issue boxes, a scan that ships the fix, a camera push into one card with specs and tokens, then layout guides.
+remocn-ui	registry:lib	Shared timeline-fold hook, theme context, and color math for remocn UI primitives.
+spinner	registry:component	A deterministic spinning arc that loops on the Remotion frame — a pure motion atom with no state.
+caret	registry:component	A blinking text caret — a controlled vertical bar, or a pure motion atom that blinks deterministically from useCurrentFrame.
+button	registry:component	A button whose idle/hover/press/loading/success state is a pure function of the timeline; the loading state composes the Spinner motion atom.
+accordion	registry:component	A disclosure whose opened/closed state is a pure function of the timeline; the panel reveal, chevron, and background are keyframed presets.
+alert-dialog	registry:component	A modal alert dialog whose opened/closed state is a pure function of the timeline; the backdrop dim and popup zoom are keyframed presets. Self-contained — pair it with the Button as a trigger (see the example).
+dialog	registry:component	A modal dialog whose opened/closed state is a pure function of the timeline; the backdrop dim and popup zoom are keyframed presets, with a close button and a primary action. Self-contained — pair it with the Button as a trigger (see the example).
+sheet	registry:component	A side panel whose opened/closed state is a pure function of the timeline; the backdrop dim and right-edge slide-in are keyframed presets, with a close button and a primary action. Self-contained — pair it with the Button as a trigger (see the example).
+drawer	registry:component	A bottom panel whose opened/closed state is a pure function of the timeline; the backdrop dim and bottom-edge slide-up are keyframed presets, with a drag handle and a primary action. Self-contained — pair it with the Button as a trigger (see the example).
+checkbox	registry:component	A checkbox whose checked/unchecked state is a pure function of the timeline; the box fill, border, and checkmark draw are keyframed presets.
+radio	registry:component	A radio whose checked/unchecked state is a pure function of the timeline; the ring border and inner dot pop are keyframed presets.
+switch	registry:component	A switch whose checked/unchecked state is a pure function of the timeline; the track fill and sliding thumb are keyframed presets.
+input	registry:component	A text input whose idle/hover/active/typing/invalid state is a pure function of the timeline; the focus ring, border, caret, and value reveal are keyframed presets.
+blur-in	registry:component	A wrapper that reveals a single child with blur + opacity + a directional offset; a pure state atom, theme-independent — its context is a motion config (blur/distance/axis), not a theme.
+field	registry:component	A static layout family for composing labeled form controls, modeled on shadcn's Field: FieldGroup ▸ Field ▸ FieldLabel / FieldControl / FieldDescription. Reads no frame and holds no state — colors come from the resolved theme. FieldControl is a relative fixed-height slot for the absolute remocn-ui controls (Input, Button).
+select-item	registry:component	A select option row whose idle/hover/press/selected state is a pure function of the timeline; the row background, label color, and check icon are keyframed presets. Composed inside the Select panel.
+select	registry:component	A select whose opened/closed state is a pure function of the timeline; the trigger reuses the Button primitive and the reveal panel composes SelectItem rows. The panel fade, scale, lift, and chevron are keyframed presets.
+select-menu	registry:component	A vertical option list where exactly one row is highlighted; the highlight bar and left accent slide smoothly between rows. Fully controlled via selectedIndex/state or useSelectMenuTransition.
+dropdown-menu-item	registry:component	A dropdown menu action row whose idle/hover/press state is a pure function of the timeline; the row background and label color are keyframed presets. Composed inside the DropdownMenu panel.
+tabs	registry:component	A tabs widget whose active-tab state is a pure function of the timeline; the sliding indicator, label colors, and panel crossfade are keyframed/derived presets.
+dropdown-menu	registry:component	A dropdown menu whose opened/closed state is a pure function of the timeline; the trigger reuses the Button primitive and the reveal panel composes DropdownMenuItem rows. The panel fade, scale, lift, and chevron are keyframed presets.
+cursor	registry:component	An animated cursor that moves between waypoints, clicks (ripple), and drags. The Cursor renderer is a pure function of a numeric CursorStyle channel; useCursorPath reads the frame and eases the path, ripple, and press phases.
+toast	registry:component	A toast notification whose hidden/visible state is a pure function of the timeline. The Toast renderer is a pure function of a ToastStyle (opacity, translateY, scale); useToastTransition eases both the slide-in enter and the auto-dismiss exit. Variants default/success/error change the leading icon and its color.
+command-menu-item	registry:component	A command-palette row whose idle/hover/press/selected state is a pure function of the timeline. Leading icon + label + trailing shortcut kbd. Exports an inline CommandMenuItemRow (reused by CommandMenu) and a standalone CommandMenuItem atom; the row background, label color, and icon color are keyframed presets.
+command-menu	registry:component	A ⌘K command palette whose opened/closed state is a pure function of the timeline; the panel zoom + backdrop dim are dialog-like keyframed presets. The search row reveals the typed query, the list is filtered by a pure case-insensitive substring on the visible query prefix, and rows reuse the CommandMenuItem row.
+tooltip	registry:component	A tooltip whose hidden/visible state is a pure function of the timeline. The Tooltip renderer is a pure function of a TooltipStyle (opacity, scale, translate); useTooltipTransition eases both the show and the hide. The static `side` prop sets the enter translate axis and the arrow placement.
+progress	registry:component	A progress bar whose fill is a pure function of a numeric value channel (value-channel deviation). The Progress renderer takes a clamped 0–100 value; useProgressTransition reads the frame and eases the fill between value steps. Muted track + primary indicator, optional floored percentage label.
+skeleton-block	registry:component	A shimmer placeholder block — a motion atom (spinner pattern). A directional highlight gradient sweeps across deterministically from useCurrentFrame() and loops seamlessly. Configurable width/height/radius/speed and base/highlight colors.
+skeleton	registry:component	A skeleton→content crossfade whose loading/loaded state is a pure function of the timeline. The Skeleton renderer is pure (reads no frame); only the composed SkeletonBlock shimmer reads it. SkeletonStyle opacities sum to 1 so the box never dims; real children sit in normal flow and the placeholder (a lines/card layout or a custom node) is an absolute overlay.
+slider	registry:component	A slider whose fill is a numeric value channel plus a thumb idle/hover/press channel (dual-channel value-channel deviation). The Slider renderer is pure (clamped 0–100 value, thumb scale, grab-ring opacity); useSliderTransition reads the frame and eases both channels — value as a numeric lerp, the thumb visual from its state presets. Muted track + primary range + bordered thumb with a derived grab ring.
+combobox	registry:component	A combobox whose opened/closed state is a pure function of the timeline; the panel fade/scale/lift are keyframed presets like select. The trigger reuses the Input presets (typed query + caret reveal via an injected inputStyle), the list is filtered by a pure case-insensitive substring on the visible query prefix, and rows reuse the SelectItem row.
+popover	registry:component	A popover/hover-card whose opened/closed state is a pure function of the timeline. The Popover renderer is a pure function of a PopoverStyle (opacity, scale, translate); usePopoverTransition eases both the open and the close. The static `side` prop sets the enter translate axis; renders title + description and/or arbitrary children in a popover card.
+context-menu	registry:component	A right-click context menu whose opened/closed state is a pure function of the timeline; the panel scales from its top-left corner (the click point) with a fade + lift. No trigger — the caller positions it. Rows reuse the DropdownMenuItem row; items are plain string labels.
+toggle-group	registry:component	A segmented control whose active value is a pure function of the timeline; a raised thumb SLIDES between segments (position + width derived from a float indicator offset, no jumps) and the labels crossfade color via mixOklch. The tabs precedent without content panels.
+stepper	registry:component	A horizontal onboarding stepper whose progress is a pure function of a continuous step index (value-channel deviation). Every circle (fill, number, stroke-dash check) and connector (primary fill fraction) derives purely from the float position; useStepperTransition reads the frame and eases position between step indices.
+resizable	registry:component	Two panels split by a draggable handle, where the split ratio is a numeric channel plus a handle idle/hover/press channel (dual-channel value-channel deviation). The Resizable renderer is pure (clamped 0–1 ratio, handle scale, grab-ring opacity); useResizableTransition reads the frame and eases both channels — ratio as a numeric lerp, the handle visual from its state presets. Horizontal and vertical splits; 1px divider + centered grip pill with a derived grab ring.
+signup-flow	registry:component	A signup card composition: a real shadcn-style card (header, labeled Full Name / Email / Password / Confirm fields, primary + Google-outline buttons, sign-in footer) whose cursor fills each field top-to-bottom, then clicks Create account (hover → press → loading → success) as a success toast slides in. A pure orchestrator — every channel comes from a composed primitive's transition hook.
+ai-prompt-flow	registry:component	An AI prompt composition: a prompt types into the field, the Generate button runs hover → press → loading, a skeleton shimmer reveals, then crossfades into the generated answer, and a ready toast slides in. A pure orchestrator — the shimmer is owned by the skeleton-block motion atom; every other channel comes from a composed primitive's hook.
+checkout-flow	registry:component	A cursor-driven checkout card: the card and its fields blur-in, then the pointer flips a billing-cycle toggle, types a card number, ticks the terms checkbox, and presses Pay through to success, ending in a toast. A pure orchestrator — every channel comes from a composed primitive's transition hook.
+onboarding-stepper-flow	registry:component	A multi-step onboarding composition: a horizontal stepper advances through panels of input, radio, and switch fields, finishing on a Finish button that runs to success. Panel crossfade derives linearly from the stepper's exposed position channel; every other channel comes from a composed primitive's hook.
+settings-toggle-flow	registry:component	A two-column settings card: the card and its controls blur-in, then the cursor flips a switch, opens a select, drags a labeled slider, and clicks Save, ending in a saved toast. A pure orchestrator — every channel comes from a composed primitive's transition hook.
+message-bubble	registry:component	A chat message bubble whose hidden/visible state is a pure function of the timeline. The renderer is a pure function of a MessageBubbleStyle (opacity, translateY, scale); useMessageBubbleTransition eases the rise-in enter. The incoming/outgoing variant resolves bubble color and alignment from the theme, and an optional reaction badge pops in on its own channel.
+typing-indicator	registry:component	A continuous typing animation: N dots bounce with a staggered sine wave. A motion atom — it reads the frame and takes color, size, gap, and speed props, defaulting to currentColor so it inherits the bubble it sits in.
+chat-flow	registry:component	A messaging composition: an outgoing message types into the composer, the send button presses, and the bubble rises in; the other side shows a typing indicator that swaps into the reply, and reactions pop in. A pure orchestrator — every channel comes from a composed primitive's hook (Input, MessageBubble, TypingIndicator).
+telegram-chat-flow	registry:component	A Telegram-styled messaging composition: tailed bubbles (white incoming, blue outgoing) with in-bubble timestamps and delivery checks, a header that flips to 'typing…' while the other side replies, reaction chips, and a Telegram composer that types the outgoing message before sending. Self-contained — it owns its timeline and only composes the caret primitive.
+imessage-chat-flow	registry:component	An iMessage-styled messaging composition: gray incoming and blue outgoing bubbles with tails, an in-thread typing bubble with dots, a Delivered label, and tapback-style reaction badges. The composer types the outgoing message before sending. Chrome icons come from lucide-react; self-contained otherwise, composing the caret and typing-indicator primitives.
+icons-core	registry:lib	Shared animation contract, pure frame-to-phase timeline, and SVG path-draw helpers for remocn icons.
+icon-check	registry:component	Animated Lucide check icon — the stroke draws on, then stamps with a spring pop to mark a step, task, or claim as done.
+icon-check-circle	registry:component	Animated Lucide circle-check icon — the ring draws clockwise, the checkmark traces in, then the whole mark pops to confirm a completed or successful state.
+icon-x	registry:component	Animated Lucide x icon — the two diagonals draw in crosswise, then the mark shakes to punctuate an error, removal, or dismissal.
+icon-activity	registry:component	Animated Lucide activity icon — the pulse line sweeps through like an EKG, popping at the peak. Loops by default.
+icon-alert-triangle	registry:component	Animated Lucide triangle-alert icon — the outline draws on, the mark pops in, then the exclamation blinks to flag a risk or warning.
+icon-info	registry:component	Animated Lucide info icon — the ring draws clockwise, the dot pops and stem draws in, then the dot bobs to draw a gentle, neutral note.
+icon-loader	registry:component	Animated Lucide loader-circle icon — the arc draws on, then spins continuously for a loading or processing beat. Loops by default.
+icon-refresh-cw	registry:component	Animated Lucide refresh-cw icon — the two arcs draw on, arrowheads pop, then the whole mark spins in cycles for sync, retry, or up-to-date messaging. Loops by default.
+icon-search	registry:component	Animated Lucide search icon — the lens draws on, the handle extends, then the magnifier sweeps a small scanning path for a search or discovery beat.
+icon-bell	registry:component	Animated Lucide bell icon — the body draws on, the clapper follows, then the bell swings from its mount to signal a notification or alert.
+icon-download	registry:component	Animated Lucide download icon — the tray draws on, the arrow fades in, then drops into the tray with a squash on impact for a download or export beat.
+icon-upload	registry:component	Animated Lucide upload icon — the tray draws on, the arrow fades in, then launches upward with a spring for an upload, publish, or submission beat.
+icon-copy	registry:component	Animated Lucide copy icon — the two sheets draw back-to-front, then the front sheet lifts and settles to read as a duplicate for a copy-to-clipboard beat.
+icon-settings	registry:component	Animated Lucide settings icon — the gear and center draw on, then the gear turns exactly one tooth for a settings, configuration, or customization beat.
+icon-trash	registry:component	Animated Lucide trash-2 icon — the can draws on, then the lid flips open and the contents vanish for a delete or cleanup beat.
+icon-plus	registry:component	Animated Lucide plus icon — the two strokes draw on, then the mark twirls 90deg with a scale pop for an energetic add or create beat.
+icon-send	registry:component	Animated Lucide send icon — the paper plane draws on, then darts forward with a wind-up and settles back for a send-message beat.
+icon-heart	registry:component	Animated Lucide heart icon — the outline draws on, then a lub-dub heartbeat pulse for likes, favorites, or built-with-love moments.
+icon-star	registry:component	Animated Lucide star icon — the outline draws on, then twinkles into place with a small rotate and scale pop for ratings, favorites, or star callouts.
+icon-thumbs-up	registry:component	Animated Lucide thumbs-up icon — the hand draws on, then springs up with an approving stamp for positive reviews, approvals, or social-proof beats.
+icon-party-popper	registry:component	Animated Lucide party-popper icon — the cone draws on, then confetti bursts outward as the cone recoils for launch, milestone, or celebration finales.
+icon-arrow-right	registry:component	Animated Lucide arrow-right icon — the shaft and head draw on, then the arrow nudges forward for CTAs, next-step pointers, or flow direction.
+icon-arrow-left	registry:component	Animated Lucide arrow-left icon — the shaft and head draw on, then the arrow nudges back for back navigation or 'previously' callbacks.
+icon-arrow-up	registry:component	Animated Lucide arrow-up icon — the shaft and head draw on, then the arrow nudges up for growth, improvement, or upward-trend beats.
+icon-arrow-down	registry:component	Animated Lucide arrow-down icon — the shaft and head draw on, then the arrow nudges down for cost/latency reduction beats or scroll cues.
+icon-external-link	registry:component	Animated Lucide external-link icon — the box and arrow draw on, then the arrow darts out toward the top-right for 'view on GitHub', external docs, or open-in-new-tab beats.
+icon-play	registry:component	Animated Lucide play icon — the triangle draws on, then presses in and springs forward like a play button being hit.
+icon-pause	registry:component	Animated Lucide pause icon — the two bars draw on, then pinch toward each other and settle like a held breath.
+icon-skip-forward	registry:component	Animated Lucide skip-forward icon — draws on, then dashes forward past center and snaps against its end bar.
+icon-volume-2	registry:component	Animated Lucide volume-2 icon — the speaker draws on, then the two sound waves ripple outward one after the other.
+icon-volume-x	registry:component	Animated Lucide volume-x icon — the speaker draws on, then the X slashes in and the glyph shakes off the sound.
+icon-mic	registry:component	Animated Lucide mic icon — draws on, then the capsule bounces twice like a level meter picking up voice.
+icon-video	registry:component	Animated Lucide video icon — draws on, then the lens wedge pans out and snaps back to its shot.
+icon-camera	registry:component	Animated Lucide camera icon — draws on, then the lens blinks shut and open like a shutter firing.
+icon-image	registry:component	Animated Lucide image icon — the frame draws on, then the mountain redraws and the sun drifts into place like a photo developing.
+icon-chevron-up	registry:component	Animated Lucide chevron-up icon — draws on, then nudges upward with a fading echo.
+icon-chevron-down	registry:component	Animated Lucide chevron-down icon — draws on, then nudges downward with a fading echo.
+icon-chevron-left	registry:component	Animated Lucide chevron-left icon — draws on, then nudges left with a fading echo.
+icon-chevron-right	registry:component	Animated Lucide chevron-right icon — draws on, then nudges right with a fading echo.
+icon-menu	registry:component	Animated Lucide menu icon — the three bars slide in from the left, top to bottom, each overshooting into place.
+icon-more-horizontal	registry:component	Animated Lucide more-horizontal icon — three dots pop in, then do a left-to-right thinking wave.
+icon-maximize	registry:component	Animated Lucide maximize icon — four corner brackets draw on, then fly outward and spring back like a window going fullscreen.
+icon-layout-grid	registry:component	Animated Lucide layout-grid icon — four tiles draw on, then re-pop into place clockwise like a dashboard assembling.
+icon-pencil	registry:component	Animated Lucide pencil icon — draws on, then scribbles: the pencil rocks around its tip as if writing.
+icon-share-2	registry:component	Animated Lucide share-2 icon — three nodes draw on, then the connections re-trace and the receiving nodes pop as the share lands.
+icon-filter	registry:component	Animated Lucide filter icon — the funnel draws on, then gives two quick shakes as results fall through.
+icon-eye	registry:component	Animated Lucide eye icon — draws on, then blinks once and refocuses its pupil.
+icon-eye-off	registry:component	Animated Lucide eye-off icon — the eye fragments draw on, then the slash cuts through and visibility dims.
+icon-rocket	registry:component	Animated Lucide rocket icon — draws on, then lifts off: the ship rises on a tilt while the flame re-ignites, then eases back to rest.
+icon-save	registry:component	Animated Lucide save icon — the disk draws on, then presses down and writes: the label slot re-draws as data commits.
+icon-link	registry:component	Animated Lucide link icon — two chain halves draw on, pull apart, and click together.
+icon-bookmark	registry:component	Animated Lucide bookmark icon — draws on, then drops into place from above with a spring landing.
+icon-lock	registry:component	Animated Lucide lock icon — the body draws on, then the shackle lifts and slams shut with a confirming pop.
+icon-key	registry:component	Animated Lucide key icon — draws on, then turns in an invisible lock and springs back.
+icon-log-out	registry:component	Animated Lucide log-out icon — draws on, then the arrow steps out through the door frame with a fading echo.
+icon-mail	registry:component	Animated Lucide mail icon — the envelope draws on, then the flap re-traces open and the whole envelope pops: you've got mail.
+icon-message-circle	registry:component	Animated Lucide message-circle icon — the bubble draws on, then inflates from its tail like a message arriving.
+icon-phone	registry:component	Animated Lucide phone icon — draws on, then rings: three decaying rotation oscillations around center.
+icon-at-sign	registry:component	Animated Lucide at-sign icon — the inner 'a' draws and pops, then the outer swoosh re-traces its tail: a mention landing.
+icon-inbox	registry:component	Animated Lucide inbox icon — the tray draws on, then dips under the weight of an arriving item and springs back.
+icon-shield	registry:component	Animated Lucide shield icon — draws on, then braces: a firm guard pulse that asserts protection.
+icon-help-circle	registry:component	Animated Lucide help-circle icon — the ring draws on, then the question mark re-draws and tilts like a curious head.
+icon-plus-circle	registry:component	Animated Lucide plus-circle icon — the ring draws on, the plus crosses in, then the whole badge pops.
+icon-x-circle	registry:component	Animated Lucide x-circle icon — the ring draws on, the X slashes in, and the badge shakes once: firmly rejected.
+icon-calendar	registry:component	Animated Lucide calendar icon — the pad draws on, then the binder rings dip and the page snaps into place.
+icon-clock	registry:component	Animated Lucide clock icon — the face draws on, then the hands sweep through discrete ticks. Loops by default.
+icon-timer	registry:component	Animated Lucide timer icon — draws on, then the start button clicks and the hand sweeps: the stopwatch is running.
+icon-home	registry:component	Animated Lucide home icon — the house draws on, then the door re-draws open and the house settles: welcome home.
+icon-folder	registry:component	Animated Lucide folder icon — draws on, then the folder tips open for a peek and closes.
+icon-file-text	registry:component	Animated Lucide file-text icon — the page draws on, then the text lines type themselves in, top to bottom.
+icon-code	registry:component	Animated Lucide code icon — the angle brackets draw on, pull apart, and snap back around their code.
+icon-target	registry:component	Animated Lucide target icon — three rings draw in from outside, then the bullseye hits: inner dot pops and the board shudders.
+icon-terminal	registry:component	Animated Lucide terminal icon — draws on, then the prompt nudges forward and the cursor blinks twice.
+icon-database	registry:component	Animated Lucide database icon — the cylinder draws on, then a write lands: the top disc pops and data settles down the stack.
+icon-cloud	registry:component	Animated Lucide cloud icon — draws on, then floats: a weightless bob and a half before settling.
+icon-globe	registry:component	Animated Lucide globe icon — draws on, then the meridian sweeps west to east like the world turning. Loops by default.
+icon-monitor	registry:component	Animated Lucide monitor icon — the stand draws, then the screen powers on with a CRT-style unsquash.
+icon-smartphone	registry:component	Animated Lucide smartphone icon — draws on, then buzzes: three fast vibration oscillations.
+icon-sun	registry:component	Animated Lucide sun icon — the core draws on, then eight rays fan out clockwise and the sun swells: sunrise.
+icon-moon	registry:component	Animated Lucide moon icon — draws on, then rocks gently into place: settling in for the night.
+icon-shopping-cart	registry:component	Animated Lucide shopping-cart icon — draws on, then rolls forward to checkout, wheels popping as it stops.
+icon-credit-card	registry:component	Animated Lucide credit-card icon — the card draws on, then the stripe swipes through and the card tips: payment accepted.
+icon-crown	registry:component	Animated Lucide crown icon — descends into place from above, lands with a pop, then rocks regally to rest.
+icon-dollar-sign	registry:component	Animated Lucide dollar-sign icon — draws on, then the sign stretches tall: understated cha-ching.
+icon-tag	registry:component	Animated Lucide tag icon — draws on, then swings from its hole like a price tag flicked by a shopper.
+icon-package	registry:component	Animated Lucide package icon — the box draws on, lands with a squash-and-stretch, then the tape seam seals it.
+icon-gem	registry:component	Animated Lucide gem icon — the stone draws on, then light catches it: facets re-trace in sequence with a flicker and a pop.
+icon-gift	registry:component	Animated Lucide gift icon — draws on, then the lid lifts for a peek and lands with a ribbon pop: almost unwrapped.
+icon-wallet	registry:component	Animated Lucide wallet icon — draws on, then the wallet thickens with a quiet x-scale: money in.
+icon-award	registry:component	Animated Lucide award icon — the medal draws on, the ribbon unfurls beneath it, then the medal swings to rest.
+icon-bar-chart-3	registry:component	Animated Lucide bar-chart-3 icon — the axis draws on, then three bars rise left to right with overshoot: the classic growth chart.
+icon-trending-down	registry:component	Animated Lucide trending-down icon — the line descends across, then the arrowhead lands with damped weight.
+icon-trending-up	registry:component	Animated Lucide trending-up icon — the line climbs across, then the arrowhead pops at the peak.
+icon-trophy	registry:component	Animated Lucide trophy icon — draws on, then hoists: the cup hops with a pop at the apex while its handles flash in.
+icon-user	registry:component	Animated Lucide user icon — draws on, then gives a small presence nod: head dips as shoulders rise to meet it.
+icon-users	registry:component	Animated Lucide users icon — the front figure draws on and pops, then the second figure slides in from behind: the team assembles.
+icon-user-plus	registry:component	Animated Lucide user-plus icon — the figure draws on, then the plus strokes draw in and pop: a new member added.
+icon-sparkles	registry:component	Animated Lucide sparkles icon — the main sparkle draws on, the accents pop, then a looping twinkle for AI, magic, or premium highlights. Loops by default.
+icon-zap	registry:component	Animated Lucide zap icon — the bolt draws in fast, then flashes with a double blink for speed, performance, or instant-result claims.
+icon-flame	registry:component	Animated Lucide flame icon — the outline draws on, then flickers with a looping scale-and-skew wobble for hot features, trending items, or streaks. Loops by default.
+release-teaser	registry:component	A 16-second cinematic release teaser with center-out typography, a procedural dimensional mark, moving edge light, and an independent fictional identity.
+brand-guidelines	registry:component	An independent 17.9-second identity film with a geometric mark, sliding palette, kinetic type specimens, and original object photography.
+workflow-console	registry:component	An independent 46.8-second release automation demo with typed commands, environment diagrams, pipeline metrics, and an original node mark.
+launch-anything	registry:component	An independent 26.7-second editorial product film with forest-green accents, original photography, seven editable demos, and geometric marks.
+fomo-limit-orders	registry:component	An independent 18-second trading-interface demo with fictional market data, graphite and amber styling, an original stepped mark, and editable camera choreography.

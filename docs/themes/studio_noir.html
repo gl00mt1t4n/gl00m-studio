@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>gl00m studio — 16:9 Technical Motion-Graphics HUD Poster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-page: #0b0b0b;
+    --bg-panel: #111111;
+    --bg-stage: #151515;
+    --bg-feature: #161616;
+    --bg-canvas: #111314;
+    --bg-screen: #050505;
+    --bg-btn: #0d0d0e;
+
+    --rule-header: #222224;
+    --rule-frame: #202022;
+    --rule-inspector: #1d1f20;
+    --rule-log: #1e2021;
+    --rule-divider: #303134;
+    --rule-btn: #28282a;
+
+    --ink-primary: #f4f4f4;
+    --ink-bright: #dddddd;
+    --ink-body: #aaaaaa;
+    --ink-muted: #999999;
+    --ink-time: #888888;
+    --ink-dim: #777777;
+
+    --orange-highlight: #d64d2b;
+    --orange-link: #d85331;
+    --orange-glow: #e34d28;
+    --orange-orbit: #c94e2e;
+    --orange-dot: #d9502d;
+    --orange-hover: #c75031;
+    --orange-wordmark: #c45332;
+
+    --rust-notch: #a85c43;
+    --rust-val: #aa6349;
+    --rust-line: #b26045;
+    --rust-outer: #4a2318;
+
+    --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--bg-page);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  body {
+    display: grid;
+    place-items: center;
+    padding: clamp(8px, 1.8vw, 24px);
+  }
+
+  /* 16:9 Poster Frame */
+  .poster {
+    position: relative;
+    width: min(100%, calc((100vh - clamp(16px, 3.6vw, 48px)) * 16 / 9));
+    max-width: 1440px;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-screen);
+    border: 1px solid var(--rule-frame);
+    overflow: hidden;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    user-select: none;
+  }
+
+  /* Live Dithered Noir Canvas Background */
+  #hud-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    z-index: 0;
+  }
+
+  /* Rationed Orange Radial Glow from Bottom Center */
+  .stage-glow {
+    position: absolute;
+    left: 50%;
+    bottom: -14%;
+    transform: translateX(-50%);
+    width: 58%;
+    height: 46%;
+    background: radial-gradient(ellipse at center, rgba(227, 77, 40, 0.24) 0%, rgba(227, 77, 40, 0.08) 42%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Subtle 3px Dither Dot Grid Overlay */
+  .dither-grid {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(51, 51, 51, 0.42) 1px, transparent 1px);
+    background-size: 3px 3px;
+    opacity: 0.35;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* Corner Registration Reticles */
+  .reticle {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--rust-notch);
+    border-style: solid;
+    pointer-events: none;
+    z-index: 5;
+  }
+  .reticle.tl { top: 8px; left: 8px; border-width: 1px 0 0 1px; }
+  .reticle.tr { top: 8px; right: 8px; border-width: 1px 1px 0 0; }
+  .reticle.bl { bottom: 8px; left: 8px; border-width: 0 0 1px 1px; }
+  .reticle.br { bottom: 8px; right: 8px; border-width: 0 1px 1px 0; }
+
+  /* Top HUD Bar */
+  .hud-top {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(10px, 1.4%, 18px) clamp(16px, 2.2%, 28px);
+    border-bottom: 1px solid var(--rule-header);
+    background: rgba(17, 17, 17, 0.76);
+    font-family: var(--font-mono);
+    font-size: clamp(9px, 0.82vw, 11px);
+    letter-spacing: 0.06em;
+    color: var(--ink-body);
+  }
+
+  .hud-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(10px, 1.5vw, 22px);
+  }
+
+  .cam-tag {
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .rec-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-bright);
+  }
+
+  .rec-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--orange-dot);
+    display: inline-block;
+  }
+
+  .rec-dot.pulse {
+    background: var(--ink-primary);
+  }
+
+  .hud-center-label {
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hud-notch {
+    width: 28px;
+    height: 2px;
+    background: var(--rust-notch);
+  }
+
+  .fps-readout .accent {
+    color: var(--orange-link);
+    font-weight: 700;
+  }
+
+  /* Main Poster Body */
+  .hud-body {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: clamp(14px, 2vw, 28px);
+    padding: clamp(14px, 2.2%, 28px) clamp(16px, 2.2%, 28px);
+    min-height: 0;
+  }
+
+  /* Left: Noir Title Card Column */
+  .title-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 0;
+    padding-right: clamp(8px, 1.2vw, 18px);
+  }
+
+  .meta-strip {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--font-mono);
+    font-size: clamp(8px, 0.74vw, 10px);
+    letter-spacing: 0.08em;
+    color: var(--ink-time);
+    text-transform: uppercase;
+  }
+
+  .meta-strip .sep {
+    color: var(--rule-divider);
+  }
+
+  .meta-strip .bpm-live {
+    color: var(--rust-val);
+  }
+
+  .hero-lockup {
+    margin-top: auto;
+    margin-bottom: clamp(10px, 1.8%, 22px);
+  }
+
+  .wordmark-row {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(8px, 1vw, 14px);
+    margin-bottom: clamp(6px, 1%, 12px);
+  }
+
+  .wordmark {
+    font-family: var(--font-sans);
+    font-size: clamp(38px, 5.4vw, 76px);
+    font-weight: 700;
+    line-height: 0.94;
+    letter-spacing: -0.055em;
+    color: var(--ink-primary);
+  }
+
+  .wordmark-sub {
+    font-family: var(--font-sans);
+    font-size: clamp(20px, 2.6vw, 36px);
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--orange-wordmark);
+  }
+
+  .headline {
+    font-family: var(--font-sans);
+    font-size: clamp(16px, 1.95vw, 27px);
+    font-weight: 300;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--ink-primary);
+    max-width: 24ch;
+    margin-bottom: clamp(8px, 1.2%, 14px);
+  }
+
+  .headline .accent {
+    color: var(--orange-highlight);
+  }
+
+  .lead {
+    font-family: var(--font-sans);
+    font-size: clamp(10px, 0.95vw, 13px);
+    font-weight: 300;
+    line-height: 1.5;
+    color: var(--ink-body);
+    max-width: 48ch;
+  }
+
+  /* Track Sync Strip */
+  .sync-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: clamp(7px, 0.9%, 10px) clamp(10px, 1.2%, 14px);
+    background: rgba(17, 17, 17, 0.86);
+    border: 1px solid var(--rule-frame);
+    font-family: var(--font-mono);
+    font-size: clamp(8px, 0.74vw, 10px);
+    letter-spacing: 0.05em;
+  }
+
+  .sync-track {
+    color: var(--ink-bright);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sync-track span {
+    color: var(--ink-time);
+    margin-right: 6px;
+  }
+
+  .beat-steps {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .beat-step {
+    width: 14px;
+    height: 6px;
+    background: var(--rule-divider);
+    border: 1px solid var(--rule-frame);
+  }
+
+  .beat-step.active {
+    background: var(--orange-dot);
+    border-color: var(--orange-glow);
+  }
+
+  /* Right: Technical HUD Panels Column */
+  .panels-col {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: clamp(10px, 1.3%, 16px);
+    min-height: 0;
+  }
+
+  /* Primitives Strip Panel */
+  .panel {
+    background: rgba(17, 17, 17, 0.88);
+    border: 1px solid var(--rule-inspector);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(6px, 0.8%, 9px) clamp(10px, 1.2%, 12px);
+    border-bottom: 1px solid var(--rule-divider);
+    font-family: var(--font-mono);
+    font-size: clamp(8px, 0.72vw, 10px);
+    letter-spacing: 0.07em;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+  }
+
+  .panel-head .tag {
+    color: var(--rust-val);
+  }
+
+  .primitives-rail {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    padding: clamp(10px, 1.4%, 14px) clamp(8px, 1%, 12px);
+    gap: 4px;
+  }
+
+  .primitives-rail::before {
+    content: "";
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: calc(clamp(10px, 1.4%, 14px) + 4px);
+    height: 1px;
+    background: var(--rust-line);
+    z-index: 0;
+  }
+
+  .prim-node {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--ink-body);
+    font-family: var(--font-mono);
+    font-size: clamp(7px, 0.68vw, 9.5px);
+    letter-spacing: 0.06em;
+    transition: color 150ms linear;
+  }
+
+  .prim-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--bg-panel);
+    border: 1px solid var(--rust-line);
+    transition: background-color 120ms linear, border-color 120ms linear;
+  }
+
+  .prim-node:hover {
+    color: var(--ink-primary);
+  }
+
+  .prim-node.active {
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .prim-node.active .prim-dot {
+    background: var(--orange-dot);
+    border-color: var(--orange-dot);
+  }
+
+  /* Lower Split: Inspector + Agent Log */
+  .lower-panels {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: clamp(10px, 1.3%, 16px);
+    min-height: 0;
+  }
+
+  /* Inspector Rows */
+  .inspector-rows {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .insp-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(4px, 0.6%, 7px) clamp(8px, 1%, 10px);
+    border-bottom: 1px solid var(--rule-divider);
+    font-family: var(--font-mono);
+    font-size: clamp(8px, 0.74vw, 10.5px);
+    flex: 1;
+  }
+
+  .insp-row:last-child {
+    border-bottom: none;
+  }
+
+  .insp-key {
+    color: var(--ink-body);
+  }
+
+  .insp-val {
+    color: var(--rust-val);
+  }
+
+  .inspector-foot {
+    padding: clamp(5px, 0.7%, 8px) 10px;
+    background: var(--bg-stage);
+    border-top: 1px solid var(--rule-divider);
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: clamp(8px, 0.74vw, 10.5px);
+    color: var(--ink-body);
+    letter-spacing: 0.04em;
+  }
+
+  .inspector-foot .accent {
+    color: var(--orange-link);
+    font-weight: 700;
+  }
+
+  /* Agent Command Log */
+  .log-body {
+    padding: clamp(7px, 1%, 10px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    min-height: 0;
+    font-family: var(--font-mono);
+    font-size: clamp(7.5px, 0.7vw, 10px);
+    line-height: 1.55;
+    color: var(--ink-body);
+  }
+
+  .log-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    overflow: hidden;
+  }
+
+  .log-line {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .log-ts {
+    color: var(--ink-time);
+    margin-right: 6px;
+  }
+
+  .log-line.cmd {
+    color: var(--ink-primary);
+  }
+
+  .log-delivered {
+    padding-top: 6px;
+    border-top: 1px solid var(--rule-log);
+    color: var(--ink-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .log-delivered .ok {
+    color: var(--orange-link);
+  }
+
+  /* Bottom HUD Bar */
+  .hud-bottom {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: clamp(12px, 1.8vw, 24px);
+    padding: clamp(9px, 1.2%, 14px) clamp(16px, 2.2%, 28px);
+    border-top: 1px solid var(--rule-frame);
+    background: rgba(17, 17, 17, 0.84);
+    font-family: var(--font-mono);
+    font-size: clamp(8.5px, 0.76vw, 10.5px);
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+
+  .handle-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .handle {
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .page-idx {
+    color: var(--ink-dim);
+  }
+
+  /* 16s Timeline Scrubber */
+  .timeline-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .timeline-track {
+    position: relative;
+    flex: 1;
+    height: 14px;
+    background: var(--bg-screen);
+    border: 1px solid var(--rule-divider);
+    overflow: hidden;
+  }
+
+  .timeline-ticks {
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(
+      to right,
+      transparent 0,
+      transparent calc(6.25% - 1px),
+      rgba(178, 96, 69, 0.35) calc(6.25% - 1px),
+      rgba(178, 96, 69, 0.35) 6.25%
+    );
+  }
+
+  .timeline-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    background: rgba(214, 77, 43, 0.22);
+    border-right: 2px solid var(--orange-dot);
+  }
+
+  .frame-counter {
+    color: var(--ink-body);
+    min-width: 92px;
+    text-align: right;
+  }
+
+  /* Square Transport Button */
+  .transport-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 11px;
+    background: var(--bg-btn);
+    border: 1px solid var(--rule-btn);
+    color: var(--ink-body);
+    font-family: var(--font-mono);
+    font-size: clamp(8px, 0.72vw, 10px);
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    transition: border-color 150ms linear, color 150ms linear, transform 120ms linear;
+  }
+
+  .transport-btn:hover {
+    border-color: var(--orange-hover);
+    color: var(--ink-primary);
+  }
+
+  .transport-btn:active {
+    transform: translateY(1px);
+  }
+
+  .transport-btn svg {
+    width: 11px;
+    height: 11px;
+  }
+
+  @media (max-width: 820px) {
+    .hud-center-label { display: none; }
+    .hud-body { grid-template-columns: 1fr; }
+    .panels-col { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .transport-btn, .prim-node, .prim-dot {
+      transition: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+<main class="poster" role="region" aria-label="gl00m studio 16:9 technical motion-graphics HUD poster">
+  <!-- Live 60fps Bayer-Dithered Noir Title Card Canvas -->
+  <canvas id="hud-canvas" role="img" aria-label="Monochrome noir dithered title card with cropped rust-orange numeral 6, vertical scanlines, and elliptical orbit rings synced to 126 BPM"></canvas>
+  <div class="stage-glow" aria-hidden="true"></div>
+  <div class="dither-grid" aria-hidden="true"></div>
+
+  <!-- Registration Reticles -->
+  <span class="reticle tl" aria-hidden="true"></span>
+  <span class="reticle tr" aria-hidden="true"></span>
+  <span class="reticle bl" aria-hidden="true"></span>
+  <span class="reticle br" aria-hidden="true"></span>
+
+  <!-- Top Technical HUD Bar -->
+  <header class="hud-top">
+    <div class="hud-group">
+      <span class="cam-tag">[ CAM 01 ]</span>
+      <span class="rec-badge">
+        <span class="rec-dot" id="rec-dot" aria-hidden="true"></span>
+        <span id="timecode">REC 00:00:00</span>
+      </span>
+    </div>
+    <div class="hud-center-label">
+      <span>GL00M STUDIO</span>
+      <span class="hud-notch" aria-hidden="true"></span>
+      <span>REMOTION ENGINE · ZERO AFTER EFFECTS</span>
+    </div>
+    <div class="hud-group">
+      <span class="fps-readout"><span class="accent">60</span> FPS</span>
+      <span>SIG / GRID</span>
+    </div>
+  </header>
+
+  <!-- Center Poster Composition -->
+  <section class="hud-body">
+    <!-- Left Column: Noir Title Card -->
+    <div class="title-col">
+      <div class="meta-strip">
+        <span>DROP SPEC // 16.00s</span>
+        <span class="sep">/</span>
+        <span>960 FRAMES</span>
+        <span class="sep">/</span>
+        <span class="bpm-live" id="bpm-readout">126 BPM · BEAT 01</span>
+      </div>
+
+      <div class="hero-lockup">
+        <div class="wordmark-row">
+          <h1 class="wordmark">gl00m</h1>
+          <span class="wordmark-sub">studio</span>
+        </div>
+        <p class="headline">A deterministic 60fps motion-graphics engine, <span class="accent">directed</span> by coding agents.</p>
+        <p class="lead">Six core primitives, one CLI, zero After Effects. Every composition is a Remotion component built for 16-second technical drops.</p>
+      </div>
+
+      <div class="sync-bar" aria-label="Audio sync specification">
+        <div class="sync-track"><span>SYNC</span>DAFT PUNK — TECHNOLOGIC (126 BPM)</div>
+        <div class="beat-steps" id="beat-steps" aria-hidden="true">
+          <span class="beat-step active"></span>
+          <span class="beat-step"></span>
+          <span class="beat-step"></span>
+          <span class="beat-step"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Primitives + Inspector + Command Log -->
+    <aside class="panels-col" aria-label="Engine telemetry and primitives">
+      <!-- Six Core Primitives Timeline -->
+      <div class="panel">
+        <div class="panel-head">
+          <span>SIX CORE PRIMITIVES</span>
+          <span class="tag" id="active-prim-tag">SYSTEM // LOCKED</span>
+        </div>
+        <div class="primitives-rail" id="primitives-rail" role="tablist" aria-label="Six core primitives">
+          <button class="prim-node" data-prim="BEATS" role="tab" aria-selected="false">
+            <span class="prim-dot"></span><span>BEATS</span>
+          </button>
+          <button class="prim-node" data-prim="CAMERA" role="tab" aria-selected="false">
+            <span class="prim-dot"></span><span>CAMERA</span>
+          </button>
+          <button class="prim-node" data-prim="IMPACT" role="tab" aria-selected="false">
+            <span class="prim-dot"></span><span>IMPACT</span>
+          </button>
+          <button class="prim-node" data-prim="DITHER" role="tab" aria-selected="false">
+            <span class="prim-dot"></span><span>DITHER</span>
+          </button>
+          <button class="prim-node" data-prim="MORPH" role="tab" aria-selected="false">
+            <span class="prim-dot"></span><span>MORPH</span>
+          </button>
+          <button class="prim-node" data-prim="SFX" role="tab" aria-selected="false">
+            <span class="prim-dot"></span><span>SFX</span>
+          </button>
+          <button class="prim-node active" data-prim="SYSTEM" role="tab" aria-selected="true">
+            <span class="prim-dot"></span><span>SYSTEM</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inspector + Agent Log Split -->
+      <div class="lower-panels">
+        <!-- Studio Inspector -->
+        <div class="panel">
+          <div class="panel-head">
+            <span>INSPECTOR</span>
+            <span class="tag">DOM</span>
+          </div>
+          <div class="inspector-rows" id="inspector-rows">
+            <div class="insp-row"><span class="insp-key">effect</span><span class="insp-val" data-field="effect">beat</span></div>
+            <div class="insp-row"><span class="insp-key">blend</span><span class="insp-val" data-field="blend">screen</span></div>
+            <div class="insp-row"><span class="insp-key">easing</span><span class="insp-val" data-field="easing">exp.out</span></div>
+            <div class="insp-row"><span class="insp-key">stagger</span><span class="insp-val" data-field="stagger">60ms</span></div>
+            <div class="insp-row"><span class="insp-key">camera</span><span class="insp-val" data-field="camera">zoom</span></div>
+            <div class="insp-row"><span class="insp-key">dither</span><span class="insp-val" data-field="dither">halftone</span></div>
+            <div class="insp-row"><span class="insp-key">impact</span><span class="insp-val" data-field="impact">cut</span></div>
+          </div>
+          <div class="inspector-foot"><span class="accent">60</span>fps · deterministic</div>
+        </div>
+
+        <!-- Agent Command Log -->
+        <div class="panel">
+          <div class="panel-head">
+            <span>AGENT LOG</span>
+            <span class="tag">CLI</span>
+          </div>
+          <div class="log-body">
+            <div class="log-lines">
+              <div class="log-line cmd"><span class="log-ts">[12:04:01]</span>$ gl00m init technologic-drop</div>
+              <div class="log-line"><span class="log-ts">[12:04:02]</span>synced · remotion 60fps</div>
+              <div class="log-line"><span class="log-ts">[12:04:03]</span>agent · reading primitives</div>
+              <div class="log-line"><span class="log-ts">[12:04:05]</span>beat · mapped 126bpm</div>
+              <div class="log-line"><span class="log-ts">[12:04:08]</span>camera · dolly.in → cut</div>
+              <div class="log-line"><span class="log-ts">[12:04:11]</span>dither · halftone pass</div>
+              <div class="log-line"><span class="log-ts">[12:04:14]</span>rendered · 960 frames</div>
+            </div>
+            <div class="log-delivered">
+              <span><span class="ok">✓</span> delivered · drop.mp4</span>
+              <span class="log-ts">16.00s</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Bottom HUD Transport & Handle Bar -->
+  <footer class="hud-bottom">
+    <div class="handle-group">
+      <span class="handle">gl00m.dev</span>
+      <span class="page-idx">03 / 03</span>
+    </div>
+
+    <div class="timeline-wrap">
+      <div class="timeline-track" aria-hidden="true">
+        <div class="timeline-ticks"></div>
+        <div class="timeline-fill" id="timeline-fill"></div>
+      </div>
+      <span class="frame-counter" id="frame-counter">FRM 000 / 960</span>
+    </div>
+
+    <button class="transport-btn" id="transport-btn" type="button" aria-label="Pause or resume 60fps render clock">
+      <svg id="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="8" y1="5" x2="8" y2="19"></line>
+        <line x1="16" y1="5" x2="16" y2="19"></line>
+      </svg>
+      <svg id="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="display:none" aria-hidden="true">
+        <polygon points="7,5 19,12 7,19"></polygon>
+      </svg>
+      <span id="transport-label">PAUSE</span>
+    </button>
+  </footer>
+</main>
+
+<script>
+(function () {
+  const canvas = document.getElementById('hud-canvas');
+  const ctx = canvas.getContext('2d', { willReadFrequently: true });
+  const timecodeEl = document.getElementById('timecode');
+  const recDotEl = document.getElementById('rec-dot');
+  const bpmReadoutEl = document.getElementById('bpm-readout');
+  const beatStepsEl = document.getElementById('beat-steps').children;
+  const timelineFillEl = document.getElementById('timeline-fill');
+  const frameCounterEl = document.getElementById('frame-counter');
+  const transportBtn = document.getElementById('transport-btn');
+  const transportLabel = document.getElementById('transport-label');
+  const iconPause = document.getElementById('icon-pause');
+  const iconPlay = document.getElementById('icon-play');
+  const primButtons = document.querySelectorAll('.prim-node');
+  const activePrimTag = document.getElementById('active-prim-tag');
+
+  // Inspector presets per primitive
+  const PRESETS = {
+    BEATS:  { effect: 'beat',   blend: 'screen', easing: 'step(1)',  stagger: '476ms', camera: 'lock',     dither: 'bayer4',   impact: 'tick' },
+    CAMERA: { effect: 'dolly',  blend: 'normal', easing: 'exp.out',  stagger: '30ms',  camera: 'dolly.in', dither: 'scanline', impact: 'cut' },
+    IMPACT: { effect: 'flash',  blend: 'add',    easing: 'hard.cut', stagger: '0ms',   camera: 'punch',    dither: 'halftone', impact: 'slam' },
+    DITHER: { effect: 'bayer',  blend: 'screen', easing: 'linear',   stagger: '16ms',  camera: 'static',   dither: 'bayer4',   impact: 'grain' },
+    MORPH:  { effect: 'path',   blend: 'screen', easing: 'expo.io',  stagger: '45ms',  camera: 'pan.x',    dither: 'halftone', impact: 'snap' },
+    SFX:    { effect: 'sync',   blend: 'normal', easing: 'step(4)',  stagger: '126bpm',camera: 'pulse',    dither: 'scanline', impact: 'drop' },
+    SYSTEM: { effect: 'beat',   blend: 'screen', easing: 'exp.out',  stagger: '60ms',  camera: 'zoom',     dither: 'halftone', impact: 'cut' }
+  };
+
+  primButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.prim;
+      primButtons.forEach((b) => {
+        const isCurrent = b === btn;
+        b.classList.toggle('active', isCurrent);
+        b.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
+      });
+      activePrimTag.textContent = key + ' // ACTIVE';
+      const preset = PRESETS[key];
+      if (preset) {
+        Object.keys(preset).forEach((field) => {
+          const el = document.querySelector('[data-field="' + field + '"]');
+          if (el) el.textContent = preset[field];
+        });
+      }
+    });
+  });
+
+  // 4x4 Bayer Matrix normalized 0..1
+  const BAYER4 = [
+    [ 0/16,  8/16,  2/16, 10/16],
+    [12/16,  4/16, 14/16,  6/16],
+    [ 3/16, 11/16,  1/16,  9/16],
+    [15/16,  7/16, 13/16,  5/16]
+  ];
+
+  // Low-res offscreen buffer for crisp pixelated ordered dithering
+  const LOW_W = 320;
+  const LOW_H = 180;
+  const off = document.createElement('canvas');
+  off.width = LOW_W;
+  off.height = LOW_H;
+  const octx = off.getContext('2d', { willReadFrequently: true });
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let playing = !reducedMotion;
+  let frame = 0;
+  const TOTAL_FRAMES = 960; // 16.00s at 60fps
+  const BPM = 126;
+  const FRAMES_PER_BEAT = (60 / BPM) * 60; // ~28.5714 frames
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+    canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+    renderCanvas(frame);
+  }
+
+  function renderCanvas(f) {
+    try {
+      const beatFloat = f / FRAMES_PER_BEAT;
+      const beatIndex = Math.floor(beatFloat);
+      const beatPhase = beatFloat - beatIndex; // 0..1
+      const impact = Math.pow(1 - beatPhase, 3); // sharp exp.out decay on each 126 BPM beat
+
+      // 1. Draw monochrome luminance source onto offscreen buffer
+      octx.fillStyle = '#050505';
+      octx.fillRect(0, 0, LOW_W, LOW_H);
+
+      // Subtle atmospheric radial field behind the cropped "6"
+      const gx = LOW_W * 0.24;
+      const gy = LOW_H * 0.46;
+      const grad = octx.createRadialGradient(gx, gy, 8, gx, gy, LOW_W * 0.48);
+      grad.addColorStop(0, 'rgba(214, 77, 43, ' + (0.28 + impact * 0.14).toFixed(3) + ')');
+      grad.addColorStop(0.55, 'rgba(74, 35, 24, 0.16)');
+      grad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+      octx.fillStyle = grad;
+      octx.fillRect(0, 0, LOW_W, LOW_H);
+
+      // Cropped giant rust-orange numeral "6" filling the left third
+      octx.save();
+      octx.font = '700 235px Inter, sans-serif';
+      octx.textBaseline = 'middle';
+      octx.fillStyle = 'rgba(214, 77, 43, ' + (0.78 + impact * 0.22).toFixed(3) + ')';
+      const shiftX = -22 + Math.round(impact * 3);
+      octx.fillText('6', shiftX, LOW_H * 0.56);
+      octx.restore();
+
+      // Elliptical observatory orbit rings in the background
+      octx.save();
+      octx.translate(LOW_W * 0.54, LOW_H * 0.54);
+      const rings = [
+        { rx: 122, ry: 34, color: 'rgba(74, 35, 24, 0.55)' },
+        { rx: 94,  ry: 25, color: 'rgba(201, 78, 46, 0.42)' },
+        { rx: 66,  ry: 17, color: 'rgba(201, 78, 46, 0.52)' }
+      ];
+      rings.forEach((r, idx) => {
+        octx.beginPath();
+        octx.ellipse(0, 0, r.rx, r.ry, -0.06, 0, Math.PI * 2);
+        octx.strokeStyle = r.color;
+        octx.lineWidth = 1;
+        octx.stroke();
+
+        // Orbiting dot on middle ring
+        if (idx === 1) {
+          const ang = (f / TOTAL_FRAMES) * Math.PI * 2 + Math.PI * 0.85;
+          const dx = Math.cos(ang) * r.rx;
+          const dy = Math.sin(ang) * r.ry;
+          octx.fillStyle = '#d9502d';
+          octx.fillRect(Math.round(dx) - 1, Math.round(dy) - 1, 3, 3);
+        }
+      });
+      octx.restore();
+
+      // 2. Ordered 4x4 Bayer dithering + fine vertical scanlines
+      const img = octx.getImageData(0, 0, LOW_W, LOW_H);
+      const data = img.data;
+      for (let y = 0; y < LOW_H; y++) {
+        const rowOffset = y * LOW_W;
+        for (let x = 0; x < LOW_W; x++) {
+          const i = (rowOffset + x) * 4;
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+
+          // Luminance 0..1
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          const threshold = BAYER4[y & 3][x & 3];
+
+          // Fine vertical scanline modulation
+          const scan = (x % 3 === 0) ? 0.72 : 1.0;
+          const val = lum * scan;
+
+          if (val > threshold * 0.85 + 0.06) {
+            // Quantised rust-orange noir palette
+            if (val > 0.45) {
+              data[i] = 214; data[i + 1] = 77; data[i + 2] = 43; // #d64d2b
+            } else if (val > 0.22) {
+              data[i] = 168; data[i + 1] = 92; data[i + 2] = 67; // #a85c43
+            } else {
+              data[i] = 74;  data[i + 1] = 35; data[i + 2] = 24; // #4a2318
+            }
+          } else {
+            data[i] = 5; data[i + 1] = 5; data[i + 2] = 5; // #050505
+          }
+          data[i + 3] = 255;
+        }
+      }
+      octx.putImageData(img, 0, 0);
+
+      // 3. Blit pixelated buffer to display canvas
+      ctx.imageSmoothingEnabled = false;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(off, 0, 0, canvas.width, canvas.height);
+    } catch (err) {
+      // Fallback: clean dark monochrome fill
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+
+  function updateHUD(f) {
+    const secs = Math.floor(f / 60);
+    const remFrames = f % 60;
+    const ss = String(secs).padStart(2, '0');
+    const ff = String(remFrames).padStart(2, '0');
+    timecodeEl.textContent = 'REC 00:' + ss + ':' + ff;
+    frameCounterEl.textContent = 'FRM ' + String(f).padStart(3, '0') + ' / ' + TOTAL_FRAMES;
+    timelineFillEl.style.width = ((f / TOTAL_FRAMES) * 100).toFixed(2) + '%';
+
+    const beatNum = Math.floor(f / FRAMES_PER_BEAT);
+    const step = beatNum % 4;
+    bpmReadoutEl.textContent = '126 BPM · BEAT 0' + (step + 1);
+    recDotEl.classList.toggle('pulse', (f % Math.round(FRAMES_PER_BEAT)) < 4);
+
+    for (let i = 0; i < beatStepsEl.length; i++) {
+      beatStepsEl[i].classList.toggle('active', i === step);
+    }
+  }
+
+  function setPlaying(next) {
+    playing = next;
+    transportLabel.textContent = playing ? 'PAUSE' : 'PLAY';
+    iconPause.style.display = playing ? 'block' : 'none';
+    iconPlay.style.display = playing ? 'none' : 'block';
+  }
+
+  transportBtn.addEventListener('click', () => {
+    setPlaying(!playing);
+  });
+
+  // Initial synchronous first frame
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(resize).observe(canvas);
+  } else {
+    window.addEventListener('resize', resize);
+  }
+  resize();
+  updateHUD(frame);
+  setPlaying(playing);
+
+  // 60fps quantised loop
+  let lastTime = performance.now();
+  const STEP_MS = 1000 / 60;
+  let acc = 0;
+
+  function tick(now) {
+    requestAnimationFrame(tick);
+    if (!playing || document.hidden) {
+      lastTime = now;
+      return;
+    }
+    acc += Math.min(now - lastTime, 100);
+    lastTime = now;
+
+    if (acc >= STEP_MS) {
+      const steps = Math.floor(acc / STEP_MS);
+      acc -= steps * STEP_MS;
+      frame = (frame + steps) % TOTAL_FRAMES;
+      renderCanvas(frame);
+      updateHUD(frame);
+    }
+  }
+
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

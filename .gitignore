@@ -1,0 +1,12 @@
+node_modules/
+out/
+.remotion/
+crate/
+studio/crate/
+scripts/__pycache__/
+SCRATCHPAD.md
+
+# Local audio/media assets (bring your own track via scripts/crate.py or scripts/beats.py)
+public/audio/*.wav
+public/audio/*.mp3
+public/footage/eva_red.png

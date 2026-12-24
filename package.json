@@ -1,0 +1,38 @@
+{
+  "name": "gl00m-studio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "node scripts/render.mjs",
+    "catalog": "node scripts/catalog.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/invariants.test.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "check": "pnpm typecheck && pnpm test && pnpm smoke"
+  },
+  "dependencies": {
+    "@paper-design/shaders-react": "^0.0.84",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@remotion/cli": "4.0.290",
+    "@remotion/media-utils": "4.0.290",
+    "@remotion/noise": "4.0.290",
+    "@remotion/paths": "4.0.290",
+    "@remotion/sfx": "^4.0.551",
+    "@remotion/three": "4.0.290",
+    "@remotion/transitions": "4.0.290",
+    "flubber": "^0.4.2",
+    "lucide-react": "^1.96.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "4.0.290",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@types/flubber": "^0.4.0",
+    "@types/react": "^19.0.0",
+    "@types/three": "^0.188.0",
+    "typescript": "^5.8.2"
+  }
+}
