@@ -11,7 +11,14 @@ description: End-to-end directing & production skill for gl00m-studio — a dete
 **Full Arsenal Index:** `docs/ARSENAL.md`  
 **Default master output:** `~/Videos/gl00m-studio-out/<slug>.mp4` *(working previews/stills/overviews live temporarily in `out/` and are wiped after master ships)*
 
-Keep the human director actively in the loop at every creative checkpoint — never run a whole video end-to-end as a black box.
+Keep the human director actively in the loop at every creative checkpoint — never run a whole video or visual build end-to-end as a black box.
+
+## Top-Level Role: `designer` Subagent (Mandatory Delegation)
+
+Whenever this skill is invoked — whether for a video, still, website redesign, UI skin, deck, or standalone visual — **all creative direction AND visual/motion code implementation MUST be delegated to the `designer` subagent (`agent: "designer"`, defined in `~/.omp/agent/agents/designer.md`)**:
+- **Orchestrator = middleman only:** The calling agent does **not** pitch directions, pick palettes, or write visual/design code itself. It spawns `agent: "designer"` to run the creative pipeline end-to-end, relays the `designer`'s Gate 1/2/5 pitches and previews to the human, and passes the human's decisions straight back to the `designer`.
+- **Swap models in one place:** Update the `model:` field in `~/.omp/agent/agents/designer.md` whenever a stronger taste model arrives; never hardcode model IDs inside this skill.
+- **Hard stop on Gate 1 (even outside Remotion):** For websites, UI skins, or any non-video visual work, `designer` **must** stop after pitching 2–3 genuinely distinct directions + 3 palettes (`A / B / C`) and wait for human approval before writing a single line of code.
 
 ## Stage Map
 
