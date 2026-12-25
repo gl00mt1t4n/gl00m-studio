@@ -1,23 +1,25 @@
 # gl00m studio — Agent Instructions
 
-This repository is a deterministic, component-driven 60fps [Remotion](https://remotion.dev) video studio directed by coding agents — built for **any kind of video** (launch drops, technical explainers, product demos, vertical shorts, voiceover essays, or standalone visual components), rendered from real code with zero generative video slop.
+This repository is a deterministic, component-driven 60fps [Remotion](https://remotion.dev) visual & video studio directed by coding agents — built for **any video or still** (launch drops, technical explainers, product demos, vertical shorts, voiceover essays, posters, ads, OG cards, or standalone visual components), rendered from real code with zero generative slop.
 
 ## First-Run Setup (Auto-Handle Dependencies)
 On a new machine or fresh clone, run `pnpm doctor` first. If any required tool (`node`, `pnpm`, `ffmpeg`, `node_modules`) or needed optional audio tool (`uv`, `yt-dlp`) is missing, **offer to install it for the user** using the hints `pnpm doctor` prints so the user only has to think about the video — never setup or plumbing.
 
 ## Visual & Brand Identity (Stage 0 — READ FIRST)
 Before pitching directions, writing scene code, or critiquing rendered frames:
-1. **Check for [IDENTITY.md](IDENTITY.md):** If it exists, **every spawned agent MUST read `IDENTITY.md`** and view any visual reference images it points to under `docs/identity/`.
-2. **First-run setup (if `IDENTITY.md` does not exist yet):** Do NOT invent a generic look. Copy the structure of [IDENTITY.example.md](IDENTITY.example.md), ask the user for 1–3 visual reference images/links or aesthetic keywords, save any reference images to `docs/identity/`, and write their local `IDENTITY.md` (gitignored by default so their brand stays private) before starting Stage 1.
+1. **Check for [IDENTITY.md](IDENTITY.md) and `identities/*.md`:**
+   - If multiple profiles exist under `identities/` (e.g. `personal.md`, `business.md`, `school.md`), ask which identity to use for this piece (or **one-off scratch mode**, which skips saved identities and auto-promotion).
+   - Otherwise, if `IDENTITY.md` exists, **every spawned agent MUST read it** and view any visual reference images it points to under `docs/identity/`.
+2. **First-run setup (if neither exists yet):** Do NOT invent a generic look. Using [IDENTITY.example.md](IDENTITY.example.md), ask if they want a single `IDENTITY.md`, a named profile in `identities/<name>.md` (for personal vs. business vs. school), or a one-off piece; gather 1–3 visual reference images/links or aesthetic keywords, save refs to `docs/identity/`, and write their local identity file (gitignored by default) before starting Stage 1.
 
-## How to Direct a Video
+## How to Direct a Video or Still
 Read and follow [skills/gl00m-studio/SKILL.md](skills/gl00m-studio/SKILL.md):
-- **Stage 0:** Identity Check / First-Run Setup (`IDENTITY.md`)
-- **Stage 1:** Creative Brief & Format Discussion (always discuss what the video should *be and look like* first — full video or standalone visual/component, aspect ratio, duration, and audio mode: **music**, **voiceover**, or **silent**)
-- **Stage 2:** Audio / Speech Sync *(optional — `crate.py` + `beats.py` for music, `lyrics.py` for voiceover/vocal sync, or skip completely for silent demos & visual components)*
+- **Stage 0:** Identity Check / First-Run Setup (`IDENTITY.md`, `identities/<profile>.md`, or one-off)
+- **Stage 1:** Creative Brief & Format Discussion (always discuss what the piece should *be and look like* first — **full video**, **still / poster / ad**, or **standalone component**, resolution/aspect ratio, duration, and audio mode: **music**, **voiceover**, or **silent**)
+- **Stage 2:** Audio / Speech Sync *(optional — `crate.py` + `beats.py` for music, `lyrics.py` for voiceover/vocal sync, or skip completely for stills, silent demos & visual components)*
 - **Stage 3:** Identity & Palette Options (pitch 3 palettes A / B / C)
-- **Stage 4:** Component-Driven Directing & Full Arsenal + 4-Still Styleboard Check
-- **Stage 5:** Motion Diagnostic (`scripts/time-overview.ts`), Identity-Aware Code-Blind Critic Triage & Render
+- **Stage 4:** Component-Driven Directing & Full Arsenal + Styleboard Check
+- **Stage 5:** Video QA (`scripts/time-overview.ts` + code-blind critic → 1080p60) **or** Still QA (`remotion still` PNG + code-blind critic → final high-res PNG)
 
 ## Full Creative Freedom Within the Identity (Promote-on-Use)
 1. **Use Anything Across the Full Arsenal:** Directors have full creative freedom to use any combination of [PRIMITIVES.md](PRIMITIVES.md) (`src/primitives/`) and [docs/ARSENAL.md](docs/ARSENAL.md) (940 `remocn.dev` components via [docs/remocn-index.tsv](docs/remocn-index.tsv), 30 Paper Shaders + `ShaderMount` GLSL, Three.js + `drei`, `@remotion/paths` / `noise` / `transitions`, `lucide-react`, `<OffthreadVideo>` live footage) — as long as the **final rendered state** stays cleanly within `IDENTITY.md` + the video's active palette.

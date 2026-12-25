@@ -1,6 +1,8 @@
 # Visual & Brand Identity (Template)
 
-> **First-Run Setup:** Copy this file to `IDENTITY.md` (gitignored by default so your brand stays yours) — or let your coding agent interview you in Stage 0 and generate `IDENTITY.md` automatically.
+> **First-Run Setup:** Copy this file to `IDENTITY.md` (gitignored by default so your brand stays yours) — or let your coding agent interview you in Stage 0 and generate it automatically.
+>
+> **Multiple Identities (Personal / Business / School):** Need more than one look? Save separate profiles under `identities/<name>.md` (e.g. `identities/personal.md`, `identities/business.md`, `identities/school.md` — also gitignored) with matching refs in `docs/identity/<name>/`. Your agent will ask which profile to use at the start of each project, or run in **one-off mode** without locking to any saved identity.
 
 **Visual Reference:** `docs/identity/<your_ref>.png` *(optional — drop 1–3 visual reference images in `docs/identity/` and treat them as a **materiality, contrast, and texture reference**, not a mandatory subject. The project being showcased is always the protagonist).*
 

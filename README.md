@@ -26,7 +26,7 @@
 
 ---
 
-`gl00m-studio` is a deterministic 60fps [Remotion](https://remotion.dev) video studio built for coding agents. Instead of keyframing by hand in After Effects or rolling dice on generative video models, you direct and your agent builds any video—launch drops, technical explainers, product demos, voiceover essays, or standalone visual components—from real React components, shaders, 3D scenes, and screen recordings, locked to your own private visual identity.
+`gl00m-studio` is a deterministic 60fps [Remotion](https://remotion.dev) visual & video studio built for coding agents. Instead of keyframing by hand in After Effects or rolling dice on generative models, you direct and your agent builds any video **or one-time graphic**—launch drops, explainers, product demos, voiceover essays, posters, ads, OG cards, or standalone visual components—from real React components, shaders, 3D scenes, and screen recordings, locked to your own private visual identity (or multiple identities for personal, business, and school).
 
 > **If you're a coding agent, read [AGENTS.md](AGENTS.md) first.**
 
@@ -89,9 +89,9 @@ flowchart LR
 
 | Stage | What Happens | Human Checkpoint |
 |---|---|---|
-| **0 · Setup & Identity** | Runs `pnpm doctor` (helps install any missing tools). If `IDENTITY.md` doesn't exist yet, interviews you using [IDENTITY.example.md](IDENTITY.example.md) and saves your visual references locally (gitignored). | First run only — lock your visual identity once |
-| **1 · Brief & Format** | Reads the target repo/materials and discusses what the video should be and look like: full video (launch, explainer, demo, short) or standalone visual component, aspect ratio, duration, and audio mode (**music**, **voiceover**, or **silent**). | Lock brief, format, and beat/scene sheet |
-| **2 · Audio & Speech** *(optional)* | **Music:** fetches & slices audition clips (`crate.py`) and maps percussive beats/bars/drops (`beats.py`). **Voiceover / vocals:** extracts word-level frame timestamps via Whisper (`lyrics.py`). **Silent / visual sandbox:** skipped completely. | Pick winning track by ear (or skip) |
+| **0 · Setup & Identity** | Runs `pnpm doctor` (helps install any missing tools). Interviews you using [IDENTITY.example.md](IDENTITY.example.md) to create `IDENTITY.md`—or separate profiles in `identities/<name>.md` (e.g. `personal`, `business`, `school`, all gitignored)—or runs in one-off mode. | First run (or pick profile if you keep multiple) |
+| **1 · Brief & Format** | Reads the target repo/materials and discusses what the piece should be and look like: **full video** (launch, explainer, demo, short), **still / poster / ad** (`remotion still`), or **standalone component**, resolution/ratio, duration, and audio mode (**music**, **voiceover**, or **silent**). | Lock brief, format, and scene/beat sheet |
+| **2 · Audio & Speech** *(optional)* | **Music:** fetches & slices audition clips (`crate.py`) and maps percussive beats/bars/drops (`beats.py`). **Voiceover / vocals:** extracts word-level frame timestamps via Whisper (`lyrics.py`). **Stills, silent demos & sandboxes:** skipped completely. | Pick winning track by ear (or skip) |
 | **3 · Palette** | Anchors to `IDENTITY.md` and proposes 3 distinct color palettes (`A / B / C`) tailored to the project, encoded as typed tokens in `src/lib/themes/`. | Pick palette `A`, `B`, `C`, or a hybrid |
 | **4 · Direct & Cast** | Pitches 2–3 creative directions, builds the Remotion scene using any combination of primitives, 940 `remocn` components, 30 shaders, Three.js, and live footage, then renders **4 hero stills** (~10s). | **Gate 1:** Pick direction · **Gate 2:** Approve 4-Still Styleboard before full render |
 | **5 · Pixel QA & Render** | Renders a fast 720p60 preview, runs `scripts/time-overview.ts` (contact sheets, 2-scale motion curve, flash-rate & hold checks), and spawns a **fresh code-blind critic** that sees only rendered pixels (never `.tsx`). | **Gate 3:** Triage critic notes before polishing · **Gate 4:** Watch 720p60 → render 1080p60 master |
@@ -150,6 +150,9 @@ pnpm doctor
 
 # Render a proof composition with rolling-window steady-state ETA
 pnpm render src/index.ts CameraProof out/preview.mp4 --scale=0.67 --concurrency=4
+
+# Render a one-time still, poster, ad, or OG card directly to PNG
+pnpm exec remotion still <CompositionId> out/poster.png --frame=0 --gl=angle
 
 # Decode rendered pixels into contact sheets, motion curve, and settle frames
 npx tsx scripts/time-overview.ts --video out/preview.mp4 --out out/overview --title "Preview v1"

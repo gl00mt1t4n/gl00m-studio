@@ -5,13 +5,15 @@
 ## 1. Discuss Scope, Look & Format First
 Before proposing songs or writing scripts, clarify:
 1. **What are we making?**
-   - Full video (launch drop, technical explainer, product walkthrough, changelog, vertical short, video essay) **or** a standalone visual/component experiment?
+   - **Full video** (launch drop, technical explainer, product walkthrough, changelog, vertical short, video essay),
+   - **One-time still / graphic** (poster, ad, social graphic, OG card, slide, banner — rendered as a crisp PNG via `remotion still`), **or**
+   - **Standalone visual / component experiment**?
 2. **What should it look and feel like?**
-   - Visual vibe, aspect ratio (`16:9` widescreen, `9:16` vertical short, `1:1` square), and rough duration (`5s` loop, `15–20s` drop, `30–90s` explainer, etc.).
+   - Active identity (`IDENTITY.md`, a named `identities/<profile>.md` like `personal` / `business` / `school`, or a fresh **one-off** with no saved identity), dimensions/aspect ratio (`1920×1080`, `1080×1920`, `1080×1080`, `1200×630` OG card, `2400×3600` print poster, `1500×500` banner, etc.), and duration (`1` frame for stills, or `5–90s` for videos).
 3. **Audio mode (flexible — never force music):**
    - **Music-driven** → proceed to Stage 2 (`crate.py` / `beats.py` + optional `lyrics.py`).
    - **Voiceover / AI TTS** (recorded or generated narration, with or without a quiet music bed) → align scenes & captions to spoken words via `scripts/lyrics.py` in Stage 2.
-   - **Silent / visual-only** (README embed, mute social loop, UI/shader/component prototype) → **skip Stage 2** and time scenes directly in frames/seconds.
+   - **Silent / Still / Visual-only** (posters, ads, OG cards, README embeds, mute loops, component prototypes) → **skip Stage 2**.
 
 ## 2. Ground Every Beat in Real Artifacts
 - **Dig through the source first:** For project/product videos, inspect the real repository, source files, `git log`, benchmarks, tests, and live screenshots or screen recordings. Every claim, number, code snippet, and visual prop must come from real verified artifacts — never invent details from a one-line prompt.

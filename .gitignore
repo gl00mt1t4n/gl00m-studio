@@ -9,6 +9,7 @@ SCRATCHPAD.md
 
 # Personal visual identity, themes & house primitives (create yours via Stage 0 / Promote-on-Use)
 IDENTITY.md
+identities/
 docs/identity/
 src/lib/themes/studio_noir.ts
 src/lib/themes/blood_proof.ts
@@ -26,4 +27,6 @@ docs/previews/piece4bc_dither_wiper.png
 public/audio/*.wav
 public/audio/*.mp3
 public/audio/*.lyrics.json
+public/audio/*.anatomy.png
+public/audio/*.verify.wav
 public/footage/eva_red.png
